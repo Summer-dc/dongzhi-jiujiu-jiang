@@ -680,7 +680,7 @@ const coverEls = TRACKS.map((tr, i) => {
   return d;
 });
 
-let focus = 0, targetFocus = 0, dragging = false, captured = false, startX = 0, startY = 0, startFocus = 0, moved = 0;
+let focus = 0, targetFocus = 0, dragging = false, captured = false, startX = 0, startY = 0, startFocus = 0, moved = 0, lastTapAt = 0;
 
 function layoutWall() {
   coverEls.forEach((c, i) => {
@@ -722,12 +722,21 @@ stage.addEventListener('pointermove', e => {
 function tapCover(payload) {
   const i = Number(payload.dataset.i);
   if (!(i >= 0)) return;
+  lastTapAt = Date.now();
   const again = (i === idx && playing);
   payload.classList.remove('tap'); void payload.offsetWidth; payload.classList.add('tap');
   setTimeout(() => payload.classList.remove('tap'), 720);
   if (again) { player.pause(); }
   else { loadTrack(i, true); }
 }
+
+/* 兜底：3D 变换下 elementFromPoint 偶尔判不到封面，直接听 click 更稳（手机尤其） */
+stage.addEventListener('click', e => {
+  const c = e.target && e.target.closest ? e.target.closest('.cover') : null;
+  if (!c) return;
+  if (Date.now() - lastTapAt < 700) return;
+  tapCover(c);
+});
 
 function endDrag(e) {
   if (!dragging) return;
@@ -737,7 +746,7 @@ function endDrag(e) {
   if (wasTap && e && e.clientX !== undefined) {
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const cover = el && el.closest ? el.closest('.cover') : null;
-    if (cover) { tapCover(cover); return; }
+    if (cover) { lastTapAt = Date.now(); tapCover(cover); return; }
   }
   targetFocus = Math.round(targetFocus);
 }
@@ -839,8 +848,15 @@ function startPlay() {
   player.volume = volume;
   const p = player.play();
   if (p && p.catch) p.catch(err => {
-    if (err && err.name === 'NotAllowedError') { subEl.textContent = '再点一下播放键试试'; }
-    else { subEl.textContent = '这首暂时放不出来，点下一首试试'; }
+    if (err && err.name === 'NotAllowedError') {
+      /* 手机端偶尔拿不到手势授权：随便再点一下页面就继续放 */
+      subEl.textContent = '轻点页面任意处继续播放';
+      const retry = () => { player.play().catch(() => {}); };
+      document.addEventListener('pointerdown', retry, { once: true, passive: true });
+      document.addEventListener('touchend', retry, { once: true, passive: true });
+    } else {
+      subEl.textContent = '这首暂时放不出来，点下一首试试';
+    }
   });
 }
 
@@ -887,7 +903,9 @@ player.addEventListener('error', () => {
 /* 手机上网络慢时给点反馈，别让人以为按坏了 */
 player.addEventListener('waiting', () => { if (player.src) subEl.textContent = '缓冲中…'; });
 player.addEventListener('playing', () => { subEl.textContent = TRACKS[idx].a; });
-player.addEventListener('canplay', () => { if (player.paused) subEl.textContent = TRACKS[idx].a; });
+player.addEventListener('canplay', () => {
+  if (player.paused && /缓冲中/.test(subEl.textContent)) subEl.textContent = TRACKS[idx].a;
+});
 
 
 /* ================= 液面歌词 ================= */
