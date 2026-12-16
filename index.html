@@ -563,7 +563,7 @@
 </div>
 
 <!-- 音源清单（22 首，供打包与按需抓取） -->
-<audio id="player" preload="auto"></audio>
+<audio id="player" preload="metadata" playsinline webkit-playsinline></audio>
 <div style="display:none" aria-hidden="true">
   <audio id="au0"  src="assets/audio/a01.m4a" preload="none"></audio>
   <audio id="au1"  src="assets/audio/a02.m4a" preload="none"></audio>
@@ -774,26 +774,17 @@ const player = document.getElementById('player');
 let idx = 0, playing = false, volume = .75, loading = false;
 let actx = null, analyser = null, dataArr = null, graphReady = false;
 
-const blobCache = new Map();
 function fileUrl(i) { return 'assets/audio/a' + String(i + 1).padStart(2, '0') + '.m4a'; }
 
-async function getSrc(i) {
-  if (blobCache.has(i)) return blobCache.get(i);
-  try {
-    const r = await fetch(fileUrl(i));
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const b = await r.blob();
-    const u = URL.createObjectURL(new Blob([b], { type: 'audio/mp4' }));
-    blobCache.set(i, u);
-    return u;
-  } catch (err) {
-    // 抓取失败时退回直连
-    return fileUrl(i);
-  }
-}
+/* 手机浏览器（iOS Safari / 安卓 WebView）要求 play() 必须在点击手势内同步调用，
+   一旦中间 await 了 fetch，手势就失效、会静默失败。所以这里直连音频地址，
+   不预先把整首歌抓成 blob。 */
+const IS_MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)
+  || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
 function buildGraph() {
   if (graphReady) return;
+  if (IS_MOBILE) return; // 手机不接 WebAudio：上下文一旦挂起会把声音整段吞掉，改用模拟频谱
   try {
     actx = new (window.AudioContext || window.webkitAudioContext)();
     analyser = actx.createAnalyser();
@@ -828,20 +819,16 @@ function paint() {
   seekFill.style.width = (player.duration ? player.currentTime / player.duration * 100 : 0) + '%';
 }
 
-async function loadTrack(i, autoplay) {
+function loadTrack(i, autoplay) {
   idx = (i + TRACKS.length) % TRACKS.length;
   targetFocus = idx;
   player.pause();
-  loading = true;
-  const src = await getSrc(idx);
-  player.src = src;
+  player.src = fileUrl(idx);
   player.volume = volume;
   player.load();
   paint();
   buildLyrics(idx);
   curLyr = -2;
-  loading = false;
-  getSrc((idx + 1) % TRACKS.length); getSrc((idx - 1 + TRACKS.length) % TRACKS.length);
   if (autoplay) startPlay();
 }
 
@@ -853,6 +840,7 @@ function startPlay() {
   const p = player.play();
   if (p && p.catch) p.catch(err => {
     if (err && err.name === 'NotAllowedError') { subEl.textContent = '再点一下播放键试试'; }
+    else { subEl.textContent = '这首暂时放不出来，点下一首试试'; }
   });
 }
 
@@ -896,6 +884,10 @@ player.addEventListener('error', () => {
   island.classList.remove('playing');
   subEl.textContent = '这首加载失败了，点下一首试试';
 });
+/* 手机上网络慢时给点反馈，别让人以为按坏了 */
+player.addEventListener('waiting', () => { if (player.src) subEl.textContent = '缓冲中…'; });
+player.addEventListener('playing', () => { subEl.textContent = TRACKS[idx].a; });
+player.addEventListener('canplay', () => { if (player.paused) subEl.textContent = TRACKS[idx].a; });
 
 
 /* ================= 液面歌词 ================= */
