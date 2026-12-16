@@ -276,8 +276,11 @@
 
   .sidebar{position:sticky;top:84px;align-self:start;padding-top:22px}
   .profile{overflow:hidden;text-align:center;border-radius:var(--r-xl)}
-  .profile .p-cover{height:92px;position:relative;overflow:hidden;border-radius:calc(var(--r-xl) - 1px) calc(var(--r-xl) - 1px) 0 0;background:radial-gradient(130% 160% at 15% 0%, rgba(96,170,255,.42), transparent 66%),linear-gradient(140deg,rgba(52,74,110,.5),rgba(24,28,40,.16))}
-  .profile .p-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 58%)}
+  .profile.glass{background:
+    radial-gradient(130% 132px at 18% 0%, rgba(104,176,255,.40), rgba(104,176,255,0) 72%),
+    linear-gradient(180deg, rgba(46,66,100,.46) 0px, rgba(30,38,56,.16) 66px, rgba(24,28,40,0) 104px),
+    linear-gradient(158deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 34%, rgba(255,255,255,.03) 62%, rgba(255,255,255,.1) 100%)}
+  .profile .p-cover{height:92px;position:relative;pointer-events:none}
   .profile .avatar{width:86px;height:86px;border-radius:28px;margin:-43px auto 0;overflow:hidden;position:relative;border:3px solid rgba(28,30,38,.9);background:#111;box-shadow:0 16px 34px -12px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.5)}
   .profile .avatar img{width:100%;height:100%;object-fit:cover}
   .profile .p-name{font-size:1.04rem;font-weight:600;color:#fff;margin-top:.8rem}
@@ -424,7 +427,7 @@
     <section class="card glass" id="about">
       <span class="lens"></span><span class="sheen"></span>
       <h2><i class="fa-solid fa-user"></i>关于我</h2>
-      <p>这里是一段自我介绍的占位文字，可以替换成你的性格、近况、正在写的故事，或者想对访客说的话。整站采用液态玻璃材质，卡片边缘会折射背后画面，高光随鼠标移动。</p>
+      <p>我是冬枝啾啾姜，在北京。<br>INFP，擅长在脑海里编织故事，还在慢慢打磨笔下的世界。<br>喜欢清冷暗调的审美，收集细碎的心动，也常常困在自我拉扯里。<br>剪视频、写大纲、慢慢规划以后的路。<br>这里是一小块只属于我的自留地，谢谢你来。</p>
       <div class="info-grid">
         <div class="item"><i class="fa-solid fa-location-dot"></i><span>坐标：<b>北京</b></span></div>
         <div class="item"><i class="fa-solid fa-heart"></i><span>性格：<b>INFP</b></span></div>
