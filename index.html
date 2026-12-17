@@ -798,20 +798,25 @@ const volFill = document.getElementById('vol-fill');
 const eqBars = Array.from(document.querySelectorAll('#eq i'));
 const eqBars2 = Array.from(document.querySelectorAll('#eq2 i'));
 const player = document.getElementById('player');
+/* 电脑端频谱走 WebAudio，跨域 CDN 音频必须以 CORS 模式请求，
+   否则 MediaElementSource 会被浏览器静音（进度在走但没声音）。
+   必须在第一次给 player.src 赋值之前设置。 */
+player.crossOrigin = 'anonymous';
+player.setAttribute('crossorigin', 'anonymous');
 
 let idx = 0, playing = false, volume = .75, loading = false;
 let actx = null, analyser = null, dataArr = null, graphReady = false;
 
 /* 音频多线路故障转移：GitHub Pages 直连在国内经常只有十几 KB/s，
    jsDelivr 有多个边缘节点。按顺序尝试，某条线路“有数据在涨”就继续等，
-   完全不动超过 8 秒或直接报错才切下一条；成功开播的节点记到 localStorage，
+   完全不动超过 6 秒或直接报错才切下一条；成功开播的节点记到 localStorage，
    下次打开直接优先走它。 */
 const AUDIO_HOSTS = [
   { id: 'jsd',    base: 'https://cdn.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
+  { id: 'gh',     base: 'assets/audio/' },
   { id: 'cf',     base: 'https://testingcf.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
   { id: 'gcore',  base: 'https://gcore.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
-  { id: 'mirror', base: 'https://cdn.jsdmirror.com/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
-  { id: 'gh',     base: 'assets/audio/' }
+  { id: 'mirror', base: 'https://cdn.jsdmirror.com/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' }
 ];
 function audioName(i) { return 'a' + String(i + 1).padStart(2, '0') + '.m4a'; }
 let goodHost = null;
@@ -824,7 +829,7 @@ function sourcesFor(i) {
 }
 let srcList = [], srcPos = 0, loadToken = 0, loadFailed = false;
 let stallTimer = null, lastBufEnd = 0, lastProgressAt = 0;
-const STALL_MS = 8000;
+const STALL_MS = 6000;
 function clearStall() { if (stallTimer) { clearInterval(stallTimer); stallTimer = null; } }
 function bufferedEnd() {
   try {
