@@ -663,7 +663,7 @@ let pi = 0, ci = 0, deleting = false;
 })();
 
 /* ================= 曲库 ================= */
-const COVERS = ['assets/c1.jpg','assets/c2.jpg','assets/c3.jpg','assets/c4.jpg','assets/c5.jpg','assets/c6.jpg'];
+const COVERS = Array.from({ length: 22 }, (_, i) => 'assets/covers/c' + String(i + 1).padStart(2, '0') + '.jpg');
 const TRACKS = [
   {t:'叹云兮', a:'鞠婧祎'},
   {t:'千年等一回', a:'鞠婧祎'},
@@ -698,7 +698,7 @@ const stage = document.getElementById('wall-stage');
 const coverEls = TRACKS.map((tr, i) => {
   const d = document.createElement('div');
   d.className = 'cover';
-  d.innerHTML = `<img src="${COVERS[i % COVERS.length]}" alt="${tr.t}">
+  d.innerHTML = `<img src="${COVERS[i]}" alt="${tr.t}" decoding="async">
     <span class="tagline">${tr.t} · ${tr.a}</span>
     <span class="play-dot"><i class="fa-solid fa-play"></i></span>
     <span class="mini-eq"><i></i><i></i><i></i><i></i></span>
@@ -825,7 +825,29 @@ const player = document.getElementById('player');
 let idx = 0, playing = false, volume = .75, loading = false;
 let actx = null, analyser = null, dataArr = null, graphReady = false;
 
-function fileUrl(i) { return 'assets/audio/a' + String(i + 1).padStart(2, '0') + '.m4a'; }
+/* 站点自己在 GitHub Pages 上，线路绕、有时一首要缓冲很久，浏览器等不及就报“加载失败”。
+   所以先试本站文件，出错或 9 秒还读不出数据就自动换 jsDelivr 镜像（同一仓库的 CDN 加速）。 */
+const CDN_AUDIO = 'https://cdn.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/';
+function fileUrl(i, mirror) {
+  const name = 'a' + String(i + 1).padStart(2, '0') + '.m4a';
+  return mirror ? CDN_AUDIO + name : 'assets/audio/' + name;
+}
+let srcTry = 0, preferMirror = false, stallTimer = null;
+function clearStall() { clearTimeout(stallTimer); stallTimer = null; }
+function armStall() {
+  clearStall();
+  if (srcTry === 1) return;
+  stallTimer = setTimeout(() => { if (!player.paused && player.readyState < 3) tryMirror(); }, 9000);
+}
+function tryMirror() {
+  if (srcTry === 1) return;
+  clearStall();
+  srcTry = 1; preferMirror = true;
+  player.src = fileUrl(idx, true);
+  player.load();
+  subEl.textContent = '切换线路重试…';
+  startPlay();
+}
 
 /* 手机浏览器（iOS Safari / 安卓 WebView）要求 play() 必须在点击手势内同步调用，
    一旦中间 await 了 fetch，手势就失效、会静默失败。所以这里直连音频地址，
@@ -858,7 +880,7 @@ function fmt(s) {
 
 function paint() {
   const tr = TRACKS[idx];
-  const cover = COVERS[idx % COVERS.length];
+  const cover = COVERS[idx];
   islandImg.src = cover; npImg.src = cover;
   titleEl.textContent = tr.t;
   subEl.textContent = tr.a;
@@ -875,9 +897,12 @@ function loadTrack(i, autoplay) {
   targetFocus = idx;
   kickWall();
   player.pause();
-  player.src = fileUrl(idx);
+  clearStall();
+  srcTry = preferMirror ? 1 : 0;
+  player.src = fileUrl(idx, srcTry === 1);
   player.volume = volume;
   player.load();
+  armStall();
   paint();
   buildLyrics(idx);
   curLyr = -2;
@@ -889,6 +914,7 @@ function startPlay() {
   buildGraph();
   if (actx && actx.state === 'suspended') actx.resume();
   player.volume = volume;
+  armStall();
   const p = player.play();
   if (p && p.catch) p.catch(err => {
     if (err && err.name === 'NotAllowedError') {
@@ -940,13 +966,16 @@ player.addEventListener('timeupdate', () => {
 });
 player.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(player.duration); });
 player.addEventListener('error', () => {
+  clearStall();
+  if (srcTry === 0) { tryMirror(); return; }
   island.classList.remove('playing');
   subEl.textContent = '这首加载失败了，点下一首试试';
 });
 /* 手机上网络慢时给点反馈，别让人以为按坏了 */
 player.addEventListener('waiting', () => { if (player.src) subEl.textContent = '缓冲中…'; });
-player.addEventListener('playing', () => { subEl.textContent = TRACKS[idx].a; });
+player.addEventListener('playing', () => { clearStall(); subEl.textContent = TRACKS[idx].a; });
 player.addEventListener('canplay', () => {
+  clearStall();
   if (player.paused && /缓冲中/.test(subEl.textContent)) subEl.textContent = TRACKS[idx].a;
 });
 
