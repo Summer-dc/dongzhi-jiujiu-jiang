@@ -443,6 +443,11 @@
   .q-fav{border:0;background:transparent;color:rgba(255,255,255,.42);font-size:14px;padding:5px;cursor:pointer}
   .q-fav.on{color:#ff8fc7;text-shadow:0 0 10px rgba(255,120,190,.65)}
   .q-empty{padding:34px 10px;text-align:center;color:var(--ink-3);font-size:.82rem;line-height:1.7}
+  .q-external{display:flex;gap:8px;margin-top:10px;flex:none}
+  .q-link{flex:1;min-width:0;height:38px;padding:0 10px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#dff1ff;background:linear-gradient(150deg,rgba(77,166,255,.22),rgba(91,126,255,.14));border:1px solid rgba(150,210,255,.24);font-size:.76rem;text-decoration:none;white-space:nowrap}
+  .q-link.login{color:#f2e7ff;background:linear-gradient(150deg,rgba(150,105,255,.22),rgba(255,120,190,.13));border-color:rgba(205,170,255,.24)}
+  .q-link:active{transform:scale(.98)}
+  .q-tip{margin-top:8px;color:rgba(220,232,255,.48);font-size:.68rem;line-height:1.55;text-align:center;flex:none}
   @media (max-width:640px){
     .queue-drawer{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:74vh;border-radius:28px;transform:translateY(calc(100% + 24px))}
     .queue-drawer.open{transform:translateY(0)}
@@ -658,13 +663,22 @@
   <div class="q-search">
     <i class="fa-solid fa-magnifying-glass"></i>
     <input id="q-input" type="search" placeholder="搜歌名或歌手" autocomplete="off">
-    <a id="q-kugou" href="https://www.kugou.com/" target="_blank" rel="noopener" title="去酷狗搜索"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a id="q-kugou" class="js-kugou-search" href="https://www.kugou.com/" target="_blank" rel="noopener" title="去酷狗搜索"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
   </div>
   <div class="q-tabs">
     <button class="q-tab active" data-filter="all" type="button">全部</button>
     <button class="q-tab" data-filter="fav" type="button">我喜欢</button>
   </div>
   <div class="q-list" id="queue-list"></div>
+  <div class="q-external">
+    <a class="q-link js-kugou-search" href="https://www.kugou.com/" target="_blank" rel="noopener">
+      <i class="fa-solid fa-magnifying-glass"></i><span>酷狗搜索</span>
+    </a>
+    <a class="q-link login" href="https://www.kugou.com/newuc/login/weblogin" target="_blank" rel="noopener">
+      <i class="fa-solid fa-user"></i><span>酷狗登录</span>
+    </a>
+  </div>
+  <div class="q-tip">会在新窗口打开酷狗官方页面；本站不会获取你的酷狗密码或登录状态。</div>
 </aside>
 
 <!-- 封面素材引用（供打包与预加载） -->
@@ -1167,7 +1181,7 @@ const queueClose = document.getElementById('queue-close');
 const queueList = document.getElementById('queue-list');
 const qInput = document.getElementById('q-input');
 const qCount = document.getElementById('q-count');
-const qKugou = document.getElementById('q-kugou');
+const qKugouLinks = document.querySelectorAll('.js-kugou-search');
 const qTabs = Array.from(document.querySelectorAll('.q-tab'));
 let qFilter = 'all', qQuery = '';
 
@@ -1198,7 +1212,12 @@ function escHtml(s) {
   return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 function kugouSearchUrl(q) {
-  return 'https://www.kugou.com/yy/html/search.html#searchKey=' + encodeURIComponent(q || '鞠婧祎');
+  let key = (q || '').trim();
+  if (!key) {
+    const current = TRACKS[idx];
+    key = current ? current.t + ' ' + current.a : '鞠婧祎';
+  }
+  return 'https://www.kugou.com/yy/html/search.html#searchKey=' + encodeURIComponent(key);
 }
 function renderQueue() {
   if (!queueList) return;
@@ -1209,7 +1228,8 @@ function renderQueue() {
     return true;
   });
   qCount.textContent = (q || qFilter === 'fav') ? rows.length + ' / ' + TRACKS.length + ' 首' : TRACKS.length + ' 首';
-  qKugou.href = kugouSearchUrl(qQuery.trim());
+  const kugouUrl = kugouSearchUrl(qQuery);
+  qKugouLinks.forEach(link => { link.href = kugouUrl; });
   if (!rows.length) {
     queueList.innerHTML = '<div class="q-empty">' + (qFilter === 'fav' ? '还没有喜欢的歌<br>点列表里的小爱心收藏' : '本地曲库没有匹配的歌<br>可以点右上角去酷狗搜') + '</div>';
     return;
