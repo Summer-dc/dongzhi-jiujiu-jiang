@@ -725,6 +725,7 @@ let pi = 0, ci = 0, deleting = false;
 
 /* ================= 曲库 ================= */
 const COVERS = Array.from({ length: 23 }, (_, i) => 'assets/covers/c' + String(i + 1).padStart(2, '0') + '.jpg');
+COVERS[22] = 'https://aka.doubaocdn.com/s/zO2TDSjGO4';
 const TRACKS = [
   {t:'叹云兮', a:'鞠婧祎'},
   {t:'千年等一回', a:'鞠婧祎'},
@@ -905,11 +906,15 @@ const AUDIO_HOSTS = [
 function audioName(i) { return 'a' + String(i + 1).padStart(2, '0') + '.m4a'; }
 let goodHost = null;
 try { goodHost = localStorage.getItem('audioHost'); } catch (e) {}
+const EXTRA_AUDIO = {
+  22: [{ id: 'doubao-cdn', url: 'https://aka.doubaocdn.com/s/dNtZ2saQsq' }]
+};
 function sourcesFor(i) {
   const name = audioName(i);
-  return AUDIO_HOSTS.slice()
+  const githubSources = AUDIO_HOSTS.slice()
     .sort((a, b) => (a.id === goodHost ? -1 : 0) - (b.id === goodHost ? -1 : 0))
     .map(h => ({ id: h.id, url: h.base + name }));
+  return [].concat(EXTRA_AUDIO[i] || [], githubSources);
 }
 let srcList = [], srcPos = 0, loadToken = 0, loadFailed = false;
 let stallTimer = null, lastBufEnd = 0, lastProgressAt = 0;
