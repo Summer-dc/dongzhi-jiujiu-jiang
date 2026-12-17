@@ -44,7 +44,7 @@
     background:radial-gradient(120% 80% at 50% 0%, rgba(10,20,40,.2), transparent 60%),
       linear-gradient(180deg, rgba(4,6,10,.4) 0%, rgba(4,6,10,.52) 45%, rgba(5,6,9,.92) 100%);
   }
-  .orbs{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;filter:blur(60px);opacity:.6}
+  .orbs{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.6}
   .orb{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
   .orb.a{width:46vw;height:46vw;left:-8vw;top:6vh;background:radial-gradient(circle,rgba(60,130,255,.55),transparent 70%)}
   .orb.b{width:38vw;height:38vw;right:-6vw;top:22vh;background:radial-gradient(circle,rgba(180,90,255,.42),transparent 70%);animation-delay:-6s}
@@ -55,8 +55,8 @@
   .glass{
     position:relative;isolation:isolate;border-radius:var(--r-xl);
     background:linear-gradient(158deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 34%, rgba(255,255,255,.03) 62%, rgba(255,255,255,.1) 100%);
-    backdrop-filter:blur(30px) saturate(200%) brightness(1.06);
-    -webkit-backdrop-filter:blur(30px) saturate(200%) brightness(1.06);
+    backdrop-filter:blur(18px) saturate(165%);
+    -webkit-backdrop-filter:blur(18px) saturate(165%);
     box-shadow:0 34px 80px -24px rgba(0,0,0,.7),0 10px 28px -12px rgba(0,0,0,.45),
       inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14),
       inset 1px 0 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(255,255,255,.16);
@@ -64,8 +64,8 @@
   }
   .glass > .lens{
     position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;padding:11px;
-    backdrop-filter:brightness(1.62) saturate(1.75) contrast(1.06) blur(.3px);
-    -webkit-backdrop-filter:brightness(1.62) saturate(1.75) contrast(1.06) blur(.3px);
+    backdrop-filter:brightness(1.42) saturate(1.4);
+    -webkit-backdrop-filter:brightness(1.42) saturate(1.4);
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;opacity:.85;
   }
@@ -167,10 +167,10 @@
     border:1px solid rgba(255,255,255,.18);background:#111;
     box-shadow:0 30px 60px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.4);
     transition:filter .45s ease,opacity .45s ease,box-shadow .45s ease;
-    filter:brightness(.62) saturate(.7) blur(1.2px);opacity:.75;
+    filter:brightness(.62) saturate(.7);opacity:.72;
     will-change:transform;
-    -webkit-box-reflect:below 5px linear-gradient(transparent 60%, rgba(255,255,255,.12));
   }
+  .cover.front{-webkit-box-reflect:below 5px linear-gradient(transparent 60%, rgba(255,255,255,.12))}
   .cover img{width:100%;height:100%;object-fit:cover}
   .cover .tagline{
     position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;
@@ -178,7 +178,7 @@
     background:linear-gradient(transparent,rgba(0,0,0,.75));
     opacity:0;transition:opacity .35s;
   }
-  .cover.front{filter:brightness(1.03) saturate(1.08) blur(0);opacity:1;
+  .cover.front{filter:brightness(1.03) saturate(1.08);opacity:1;
     box-shadow:0 40px 80px -18px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.35),0 0 46px -6px rgba(90,170,255,.55),inset 0 1px 0 rgba(255,255,255,.55)}
   .cover.front .tagline{opacity:1}
   .cover{transition:filter .45s ease,opacity .45s ease,box-shadow .45s ease,scale .3s cubic-bezier(.22,.9,.3,1)}
@@ -287,8 +287,8 @@
   .sidebar{position:sticky;top:84px;align-self:start;padding-top:22px}
   .profile{overflow:hidden;text-align:center;border-radius:var(--r-xl)}
   .profile.glass{background:
-    radial-gradient(130% 132px at 18% 0%, rgba(104,176,255,.40), rgba(104,176,255,0) 72%),
-    linear-gradient(180deg, rgba(46,66,100,.46) 0px, rgba(30,38,56,.16) 66px, rgba(24,28,40,0) 104px),
+    radial-gradient(130% 132px at 18% 0%, rgba(158,120,246,.38), rgba(158,120,246,0) 72%),
+    linear-gradient(180deg, rgba(62,42,110,.50) 0px, rgba(44,32,78,.20) 66px, rgba(34,26,58,0) 104px),
     linear-gradient(158deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 34%, rgba(255,255,255,.03) 62%, rgba(255,255,255,.1) 100%)}
   .profile .p-cover{height:92px;position:relative;pointer-events:none}
   .profile .avatar{width:86px;height:86px;border-radius:28px;margin:-43px auto 0;overflow:hidden;position:relative;border:3px solid rgba(28,30,38,.9);background:#111;box-shadow:0 16px 34px -12px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -297,12 +297,12 @@
   .profile .p-bio{font-size:.8rem;color:var(--ink-3);padding:.35rem 1.4rem 1.05rem;line-height:1.6}
   .profile .p-social{display:flex;justify-content:center;gap:.5rem;padding-bottom:1.15rem}
   .profile .p-social a{width:36px;height:36px;border-radius:12px;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:background .3s,color .3s,transform .3s}
-  .profile .p-social a:hover{background:linear-gradient(160deg,rgba(90,170,255,.6),rgba(10,110,224,.45));color:#fff;transform:translateY(-3px)}
+  .profile .p-social a:hover{background:linear-gradient(160deg,rgba(168,126,255,.62),rgba(104,62,210,.48));color:#fff;transform:translateY(-3px)}
   .profile nav{border-top:1px solid rgba(255,255,255,.1);padding:8px}
   .profile nav a{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:var(--ink-2);padding:.62rem .95rem;border-radius:var(--r-sm);transition:background .25s,color .25s}
   .profile nav a:hover{background:rgba(255,255,255,.1);color:#fff}
   .profile nav i{width:16px;text-align:center;font-size:.85rem;color:var(--ink-3)}
-  .profile nav a:hover i{color:#8fd0ff}
+  .profile nav a:hover i{color:#cbb4ff}
 
   footer{position:relative;z-index:3;text-align:center;padding:3.2rem 1.2rem 2rem;color:var(--ink-3);font-size:.78rem;letter-spacing:.02em}
   footer .links{margin:.7rem 0;display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
@@ -379,6 +379,20 @@
     .cover{width:126px;height:126px;margin:-63px 0 0 -63px;border-radius:20px}
     .np-art{width:54px;height:54px;border-radius:16px}
     .np-title{font-size:1rem}
+  }
+  /* 手机 / 触屏：减模糊层数、关掉最贵的动画，让滑动跟手 */
+  @media (max-width:768px), (pointer:coarse){
+    .orbs{display:none}
+    #snow{opacity:.55}
+    .glass{backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+    .glass > .lens{display:none}
+    .navbar,.btn-ghost,.hero-social a,.info-grid .item,.chip,.post-card,.link-card,.cover .play-dot,.modal,.modal-mask{backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%)}
+    .lyr-sheen,.lyr-surface::before,.lyr-surface::after,.btn-primary::after,.np-title::after{display:none}
+    .cover,.cover.front{-webkit-box-reflect:none}
+    .cover.playing{animation:none}
+    .cover .ring{box-shadow:none}
+    .lyr-ref{filter:blur(1.6px)}
+    .glass::after{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 </style>
@@ -710,13 +724,17 @@ function layoutWall() {
   });
 }
 
+let wallRunning = false;
 function frame() {
-  focus += (targetFocus - focus) * 0.14;
-  if (Math.abs(targetFocus - focus) < 0.001) focus = targetFocus;
+  const d = targetFocus - focus;
+  if (Math.abs(d) < 0.0008) { focus = targetFocus; layoutWall(); wallRunning = false; return; }
+  focus += d * 0.14;
   layoutWall();
   requestAnimationFrame(frame);
 }
-layoutWall(); frame();
+/* 只在需要滑动时才跑动画帧，静止时不白白占 GPU（省电、也更跟手） */
+function kickWall() { if (!wallRunning) { wallRunning = true; requestAnimationFrame(frame); } }
+layoutWall();
 
 stage.addEventListener('pointerdown', e => {
   dragging = true; moved = 0; startX = e.clientX; startY = e.clientY; startFocus = targetFocus; captured = false;
@@ -730,7 +748,7 @@ stage.addEventListener('pointermove', e => {
     captured = true;
     try { stage.setPointerCapture(e.pointerId); } catch (err) {}
   }
-  if (moved > 4) targetFocus = Math.max(-0.6, Math.min(TRACKS.length - 0.4, startFocus - dx / 122));
+  if (moved > 4) { targetFocus = Math.max(-0.6, Math.min(TRACKS.length - 0.4, startFocus - dx / 122)); kickWall(); }
 });
 
 function tapCover(payload) {
@@ -762,15 +780,25 @@ function endDrag(e) {
     const cover = el && el.closest ? el.closest('.cover') : null;
     if (cover) { lastTapAt = Date.now(); tapCover(cover); return; }
   }
-  targetFocus = Math.round(targetFocus);
+  targetFocus = Math.round(targetFocus); kickWall();
 }
 stage.addEventListener('pointerup', endDrag);
-stage.addEventListener('pointercancel', () => { dragging = false; captured = false; targetFocus = Math.round(targetFocus); });
-stage.addEventListener('pointerleave', () => { dragging = false; captured = false; targetFocus = Math.round(targetFocus); });
+stage.addEventListener('pointercancel', () => { dragging = false; captured = false; targetFocus = Math.round(targetFocus); kickWall(); });
+stage.addEventListener('pointerleave', () => { dragging = false; captured = false; targetFocus = Math.round(targetFocus); kickWall(); });
+/* 滚轮 / 触控板：累积到阈值才翻一张，并加冷却，避免一划就从第一张飞到第二十二张 */
+let wheelAcc = 0, wheelLock = 0;
 stage.addEventListener('wheel', e => {
   if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
     e.preventDefault();
-    targetFocus = Math.max(0, Math.min(TRACKS.length - 1, Math.round(targetFocus) + (e.deltaY > 0 ? 1 : -1)));
+    const now = performance.now();
+    if (now < wheelLock) { wheelAcc = 0; return; }
+    wheelAcc += e.deltaY;
+    if (Math.abs(wheelAcc) < 40) return;
+    const dir = wheelAcc > 0 ? 1 : -1;
+    wheelAcc = 0;
+    wheelLock = now + 420;
+    targetFocus = Math.max(0, Math.min(TRACKS.length - 1, Math.round(targetFocus) + dir));
+    kickWall();
   }
 }, { passive: false });
 
@@ -845,6 +873,7 @@ function paint() {
 function loadTrack(i, autoplay) {
   idx = (i + TRACKS.length) % TRACKS.length;
   targetFocus = idx;
+  kickWall();
   player.pause();
   player.src = fileUrl(idx);
   player.volume = volume;
@@ -975,7 +1004,7 @@ let fakeSeed = 0;
 const eqCanvas = document.getElementById('lyr-eq');
 const eqCtx = eqCanvas.getContext('2d');
 const rippleScale = document.querySelector('#liquidRipple feDisplacementMap');
-let eqW = 0, eqH = 0, bass = 0, frameN = 0;
+let eqW = 0, eqH = 0, bass = 0, frameN = 0, anaDead = 0;
 
 function sizeEq() {
   const r = eqCanvas.getBoundingClientRect();
@@ -995,26 +1024,31 @@ function drawEq() {
   const N = 56, gap = 3;
   const bw = Math.max(2, (eqW - gap * (N - 1)) / N);
   const t = performance.now();
+  /* 渐变整块画布只建一次，别每条柱子建一个 */
+  const g = eqCtx.createLinearGradient(0, eqH, 0, 0);
+  g.addColorStop(0, 'rgba(120,185,255,.12)');
+  g.addColorStop(.45, 'rgba(150,215,255,.5)');
+  g.addColorStop(1, 'rgba(228,246,255,.95)');
+  eqCtx.fillStyle = g;
+  eqCtx.shadowColor = 'rgba(120,195,255,.85)';
+  eqCtx.shadowBlur = IS_MOBILE ? 0 : 6;
+  const useReal = analyser && playing && !player.paused && dataArr && anaDead < 20;
   for (let i = 0; i < N; i++) {
     let v;
-    if (analyser && playing && !player.paused && dataArr) {
+    if (useReal) {
       const k = Math.min(dataArr.length - 1, Math.floor(Math.pow(i / N, .82) * dataArr.length));
       v = dataArr[k] / 255;
       v = v * v * 1.05;
     } else if (playing) {
-      v = .16 + Math.abs(Math.sin(t / 460 + i * .38)) * .3;
+      /* 手机没有 WebAudio 时的模拟音律：两列不同频率的波叠加，每条错开相位，起伏各不相同 */
+      const p = t / 520;
+      v = .1 + Math.abs(Math.sin(p + i * 1.31) * .58 + Math.sin(p * 1.7 + i * .53) * .42) * .34;
+      v *= 1 - (i / N) * .28;
     } else {
       v = .05 + Math.abs(Math.sin(t / 1600 + i * .22)) * .07;
     }
     const h = Math.max(2, Math.pow(v, 1.25) * eqH * .96);
     const x = i * (bw + gap);
-    const g = eqCtx.createLinearGradient(0, eqH, 0, eqH - h);
-    g.addColorStop(0, 'rgba(120,185,255,.12)');
-    g.addColorStop(.45, 'rgba(150,215,255,.5)');
-    g.addColorStop(1, 'rgba(228,246,255,.95)');
-    eqCtx.fillStyle = g;
-    eqCtx.shadowColor = 'rgba(120,195,255,.85)';
-    eqCtx.shadowBlur = 9;
     eqCtx.beginPath();
     if (eqCtx.roundRect) eqCtx.roundRect(x, eqH - h, bw, h, bw / 2);
     else eqCtx.rect(x, eqH - h, bw, h);
@@ -1026,29 +1060,44 @@ function spectrum() {
   try {
   fakeSeed += .12;
   frameN++;
-  if (analyser && playing && !player.paused) {
+  let useReal = false;
+  if (analyser && playing && !player.paused && dataArr) {
     analyser.getByteFrequencyData(dataArr);
+    let peak = 0; for (let k = 0; k < dataArr.length; k++) if (dataArr[k] > peak) peak = dataArr[k];
+    /* 有些浏览器 analyser 一直读到 0（条全是一样矮），自动退回模拟音律 */
+    anaDead = peak > 3 ? 0 : anaDead + 1;
+    useReal = anaDead < 20;
+  }
+  if (useReal) {
     let sum = 0; for (let i = 2; i < 12; i++) sum += dataArr[i];
     bass = .75 * bass + .25 * (sum / (10 * 255));
     eqBars.forEach((b, i) => { b.style.height = (22 + dataArr[i * 3 + 2] / 255 * 78) + '%'; });
     eqBars2.forEach((b, i) => { b.style.height = (18 + dataArr[i * 4 + 3] / 255 * 82) + '%'; });
   } else if (playing) {
-    eqBars.forEach((b, i) => { b.style.height = (28 + Math.abs(Math.sin(fakeSeed + i)) * 58) + '%'; });
-    eqBars2.forEach((b, i) => { b.style.height = (20 + Math.abs(Math.sin(fakeSeed * 1.3 + i * .7)) * 62) + '%'; });
+    /* 模拟音律：每条用不同频率+相位，不再整排一起同起同落 */
+    const f = fakeSeed;
+    bass = .75 * bass + .25 * (.18 + Math.abs(Math.sin(f * 1.1)) * .5);
+    eqBars.forEach((b, i) => { b.style.height = (22 + Math.abs(Math.sin(f * 1.13 + i * 1.7) * .6 + Math.sin(f * .71 + i * .9) * .4) * 64) + '%'; });
+    eqBars2.forEach((b, i) => { b.style.height = (18 + Math.abs(Math.sin(f * 1.31 + i * 1.1) * .55 + Math.sin(f * .83 + i * 2.1) * .45) * 76) + '%'; });
   } else {
     bass *= .92;
     eqBars.forEach((b, i) => { b.style.height = (18 + (i % 3) * 6) + '%'; });
     eqBars2.forEach((b, i) => { b.style.height = (16 + (i % 4) * 5) + '%'; });
   }
-  if (frameN % 2 === 0) { try { drawEq(); } catch (e) { document.body.dataset.spErr = 'draw:' + e.message; } }
+  const drawEvery = IS_MOBILE ? 3 : 2;
+  if (frameN % drawEvery === 0) { try { drawEq(); } catch (e) { document.body.dataset.spErr = 'draw:' + e.message; } }
   if (frameN % 4 === 0) {
     document.getElementById('lyr-shell').style.setProperty('--bass', bass.toFixed(3));
-    if (rippleScale) rippleScale.setAttribute('scale', (8 + bass * 26).toFixed(1));
+    if (rippleScale) {
+      const rv = 8 + bass * 26;
+      if (!rippleScale._v || Math.abs(rv - rippleScale._v) > 1.8) { rippleScale._v = rv; rippleScale.setAttribute('scale', rv.toFixed(1)); }
+    }
   }
   } catch (e) { document.body.dataset.spErr = 'loop:' + e.message; }
 }
 spectrum();
-setInterval(spectrum, 33);
+/* 手机上降低刷新频率，少占主线程 */
+setInterval(spectrum, IS_MOBILE ? 60 : 33);
 
 /* 进度 / 音量拖动 */
 function bindBar(bar, fill, cb) {
@@ -1081,9 +1130,21 @@ setTimeout(() => {
 const canvas = document.getElementById('snow');
 const ctx = canvas.getContext('2d');
 let flakes = [];
+/* 先离屏画好一颗雪花贴图，每帧 drawImage 贴上 —— 比每帧每片 createRadialGradient 省太多 */
+const flakeSprite = document.createElement('canvas');
+flakeSprite.width = flakeSprite.height = 32;
+(function () {
+  const c = flakeSprite.getContext('2d');
+  const g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(.45, 'rgba(255,255,255,.55)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g;
+  c.beginPath(); c.arc(16, 16, 16, 0, Math.PI * 2); c.fill();
+})();
 const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
 function init() {
-  const n = Math.min(80, Math.floor(innerWidth / 18));
+  const n = Math.min(IS_MOBILE ? 34 : 64, Math.floor(innerWidth / (IS_MOBILE ? 26 : 18)));
   flakes = Array.from({ length: n }, () => ({
     x: Math.random() * canvas.width, y: Math.random() * canvas.height,
     r: Math.random() * 3 + .8, speed: Math.random() * .6 + .22,
@@ -1091,23 +1152,25 @@ function init() {
     ph: Math.random() * Math.PI * 2
   }));
 }
-function draw() {
+let snowLast = 0;
+function draw(now) {
+  requestAnimationFrame(draw);
+  if (now - snowLast < (IS_MOBILE ? 33 : 15)) return;
+  snowLast = now;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const t = Date.now() / 1000;
+  const t = now / 1000;
   for (const f of flakes) {
     f.y += f.speed; f.x += Math.sin(t + f.ph) * f.sway;
     if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
     if (f.x < -5) f.x = canvas.width + 5;
     if (f.x > canvas.width + 5) f.x = -5;
-    const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-    g.addColorStop(0, `rgba(255,255,255,${f.o})`);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    const d = f.r * 4;
+    ctx.globalAlpha = f.o;
+    ctx.drawImage(flakeSprite, f.x - d / 2, f.y - d / 2, d, d);
   }
-  requestAnimationFrame(draw);
+  ctx.globalAlpha = 1;
 }
-resize(); init(); draw();
+resize(); init(); requestAnimationFrame(draw);
 addEventListener('resize', () => { resize(); init(); });
 </script>
 </body>
