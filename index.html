@@ -408,6 +408,38 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 
+  /* ===== 手机首屏：导航换行、人物竖版构图、压缩纵向间距 ===== */
+  @media (max-width:768px){
+    section{scroll-margin-top:112px}
+    .navbar-wrap{padding:8px 10px 0}
+    .navbar{height:auto;min-height:50px;flex-wrap:wrap;column-gap:12px;row-gap:8px;padding:9px 14px;border-radius:23px}
+    .brand{font-size:13px;min-width:0}
+    .nav-icon-btn{flex:none}
+    .nav-menu{order:3;flex:0 0 100%;width:100%;gap:20px;overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 1px 3px;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent)}
+    .nav-menu::-webkit-scrollbar{display:none}
+    .nav-menu li{flex:none}
+    .nav-menu a{white-space:nowrap;font-size:12.5px}
+
+    .bg-fixed{background-image:url("assets/bg-girl-mobile.webp");background-position:center center;background-size:cover}
+    .banner{min-height:auto;padding:1.35rem 1.1rem 5.1rem;
+      background:linear-gradient(180deg,rgba(7,10,18,.46) 0%,rgba(7,10,18,.1) 34%,rgba(7,10,18,.16) 56%,rgba(7,10,18,.66) 100%)}
+    .hero-avatar{width:88px;height:88px;border-radius:27px}
+    .hero-name{margin-top:1.12rem;font-size:2.05rem}
+    .hero-tag{margin-top:.58rem;font-size:.92rem}
+    .hero-actions{margin-top:1.45rem}
+    .hero-social{margin-top:1.35rem}
+    .hero-social a{width:40px;height:40px;border-radius:14px}
+    .hero-stats{margin-top:1.65rem;gap:2.15rem}
+    .hero-stats .num{font-size:1.28rem}
+  }
+  @media (max-width:380px){
+    .hero-name{font-size:1.86rem}
+    .hero-actions{gap:.65rem}
+    .hero-actions .btn{padding:0 19px}
+    .hero-stats{gap:1.7rem}
+  }
+
   /* ===== 酷狗式工具条 / 播放列表抽屉 ===== */
   .island.expanded .island-extra{max-height:430px}
   .music-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px}
@@ -489,10 +521,10 @@
       <li><a href="#about">关于</a></li>
       <li><a href="#music">音乐</a></li>
       <li><a href="#tv">电视剧</a></li>
-      <li><a href="#posts">文章</a></li>
-      <li><a href="#links">友链</a></li>
-      <li><button class="nav-icon-btn" id="search-btn" aria-label="搜索"><i class="fa-solid fa-magnifying-glass"></i></button></li>
+      <li><a href="#posts">动态</a></li>
+      <li><a href="#links">联系</a></li>
     </ul>
+    <button class="nav-icon-btn" id="search-btn" aria-label="搜索"><i class="fa-solid fa-magnifying-glass"></i></button>
   </nav>
 </div>
 
@@ -512,7 +544,7 @@
   </div>
   <div class="hero-stats">
     <div><div class="num">23</div><div class="lbl">曲目</div></div>
-    <div><div class="num">12</div><div class="lbl">文章</div></div>
+    <div><div class="num">12</div><div class="lbl">动态</div></div>
     <div><div class="num">20</div><div class="lbl">标签</div></div>
   </div>
 </header>
