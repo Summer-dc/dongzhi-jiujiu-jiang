@@ -343,8 +343,12 @@
   .island-extra{max-height:0;opacity:0;overflow:hidden;transition:max-height .55s cubic-bezier(.22,.9,.3,1),opacity .4s ease,margin .4s}
   .island.expanded .island-extra{max-height:320px;opacity:1;margin-top:12px}
   .progress-row{display:flex;align-items:center;gap:10px;font-size:.68rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .bar{position:relative;flex:1;height:6px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
-  .bar .fill{position:absolute;inset:0;width:0%;border-radius:99px;background:linear-gradient(90deg,#4da6ff,#9bd7ff);box-shadow:0 0 12px rgba(90,180,255,.8);transition:width .2s linear}
+  .bar{position:relative;flex:1;height:6px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .bar .fill{position:absolute;inset:0;width:0%;border-radius:99px;background:linear-gradient(90deg,#4da6ff,#9bd7ff);box-shadow:0 0 12px rgba(90,180,255,.8);transition:width .16s linear}
+  .bar.dragging .fill{transition:none}
+  #seek{height:24px;background:transparent;box-shadow:none;overflow:visible}
+  #seek::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+  #seek .fill{top:50%;right:auto;bottom:auto;height:6px;transform:translateY(-50%);overflow:visible}
   .bar .fill::after{content:"";position:absolute;right:0;top:50%;transform:translate(50%,-50%);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(140,200,255,.9)}
   .extra-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:12px}
   .vol{display:flex;align-items:center;gap:8px;flex:1;max-width:150px;color:var(--ink-3);font-size:11px}
@@ -476,6 +480,7 @@
       <li><a href="#top">首页</a></li>
       <li><a href="#about">关于</a></li>
       <li><a href="#music">音乐</a></li>
+      <li><a href="#tv">电视剧</a></li>
       <li><a href="#posts">文章</a></li>
       <li><a href="#links">友链</a></li>
       <li><button class="nav-icon-btn" id="search-btn" aria-label="搜索"><i class="fa-solid fa-magnifying-glass"></i></button></li>
@@ -548,6 +553,35 @@
       </div>
     </section>
 
+    <!-- 电视剧 -->
+    <section class="card glass" id="tv">
+      <span class="lens"></span><span class="sheen"></span>
+      <h2><i class="fa-solid fa-tv"></i>电视剧</h2>
+      <p style="color:var(--ink-2);font-size:.9rem;line-height:1.8;margin:0 0 16px">这里整理成我的正版观剧入口，点开后在对应平台继续看。</p>
+      <div class="link-grid">
+        <a class="link-card" href="https://v.qq.com/" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-solid fa-play"></i></div>
+          <div><div class="name">腾讯视频</div><div class="desc">剧集、综艺与动漫入口</div></div>
+        </a>
+        <a class="link-card" href="https://www.iqiyi.com/" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-solid fa-film"></i></div>
+          <div><div class="name">爱奇艺</div><div class="desc">电视剧、电影与综艺</div></div>
+        </a>
+        <a class="link-card" href="https://www.youku.com/" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-solid fa-video"></i></div>
+          <div><div class="name">优酷</div><div class="desc">剧集、港剧与独家内容</div></div>
+        </a>
+        <a class="link-card" href="https://www.mgtv.com/" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-solid fa-tv"></i></div>
+          <div><div class="name">芒果 TV</div><div class="desc">综艺、剧集与动漫</div></div>
+        </a>
+        <a class="link-card" href="https://www.bilibili.com/movie/" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-brands fa-bilibili"></i></div>
+          <div><div class="name">哔哩哔哩影视</div><div class="desc">正版影视、纪录片与番剧</div></div>
+        </a>
+      </div>
+    </section>
+
     <section class="card glass" id="posts">
       <span class="lens"></span><span class="sheen"></span>
       <h2><i class="fa-solid fa-box-archive"></i>最新文章</h2>
@@ -592,6 +626,7 @@
         <a href="#top"><i class="fa-solid fa-house"></i>首页</a>
         <a href="#about"><i class="fa-solid fa-circle-info"></i>关于我</a>
         <a href="#music"><i class="fa-solid fa-music"></i>音乐角落</a>
+        <a href="#tv"><i class="fa-solid fa-tv"></i>电视剧</a>
         <a href="#posts"><i class="fa-solid fa-box-archive"></i>文章</a>
         <a href="#links"><i class="fa-solid fa-link"></i>友情链接</a>
       </nav>
@@ -643,43 +678,9 @@
     <div class="music-tools">
       <button class="tool-btn" id="mode-btn" type="button" aria-label="播放模式"><i class="fa-solid fa-repeat"></i><span id="mode-label">列表循环</span></button>
       <button class="tool-btn" id="fav-btn" type="button" aria-label="收藏当前歌曲"><i class="fa-regular fa-heart"></i><span>收藏</span></button>
-      <button class="tool-btn" id="queue-btn" type="button" aria-label="播放列表"><i class="fa-solid fa-list-ul"></i><span>列表</span></button>
-      <button class="tool-btn" id="music-search-btn" type="button" aria-label="搜索歌曲"><i class="fa-solid fa-magnifying-glass"></i><span>搜索</span></button>
     </div>
   </div>
 </div>
-
-<!-- 播放列表 / 曲库搜索 -->
-<div class="queue-mask" id="queue-mask"></div>
-<aside class="queue-drawer glass" id="queue-drawer" aria-hidden="true">
-  <span class="lens"></span>
-  <div class="q-head">
-    <div>
-      <div class="q-title">播放列表</div>
-      <div class="q-count" id="q-count">23 首</div>
-    </div>
-    <button class="q-close" id="queue-close" type="button" aria-label="关闭列表"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div class="q-search">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <input id="q-input" type="search" placeholder="搜歌名或歌手" autocomplete="off">
-    <a id="q-kugou" class="js-kugou-search" href="https://www.kugou.com/" target="_blank" rel="noopener" title="去酷狗搜索"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-  </div>
-  <div class="q-tabs">
-    <button class="q-tab active" data-filter="all" type="button">全部</button>
-    <button class="q-tab" data-filter="fav" type="button">我喜欢</button>
-  </div>
-  <div class="q-list" id="queue-list"></div>
-  <div class="q-external">
-    <a class="q-link js-kugou-search" href="https://www.kugou.com/" target="_blank" rel="noopener">
-      <i class="fa-solid fa-magnifying-glass"></i><span>酷狗搜索</span>
-    </a>
-    <a class="q-link login" href="https://activity.kugou.com/login/v-53b2f120/index.html?appid=1014" target="_blank" rel="noopener">
-      <i class="fa-solid fa-qrcode"></i><span>酷狗扫码登录</span>
-    </a>
-  </div>
-  <div class="q-tip">会打开酷狗官方扫码页，用手机酷狗扫一扫确认；本站不会获取你的密码或登录凭证。</div>
-</aside>
 
 <!-- 封面素材引用（供打包与预加载） -->
 <div style="display:none" aria-hidden="true">
@@ -904,6 +905,7 @@ player.crossOrigin = 'anonymous';
 player.setAttribute('crossorigin', 'anonymous');
 
 let idx = 0, playing = false, volume = .75, loading = false;
+let seekDragging = false, seekCommitTimer = null;
 let actx = null, analyser = null, dataArr = null, graphReady = false;
 
 /* 音频多线路故障转移：GitHub Pages 直连在国内经常只有十几 KB/s，
@@ -1027,7 +1029,6 @@ function paint() {
   curEl.textContent = fmt(player.currentTime);
   seekFill.style.width = (player.duration ? player.currentTime / player.duration * 100 : 0) + '%';
   syncFavButton();
-  updateQueueActive();
 }
 
 function loadTrack(i, autoplay) {
@@ -1072,7 +1073,6 @@ function markCover() {
 function setPlaying(on) {
   playing = on;
   markCover();
-  updateQueueActive();
   island.classList.toggle('playing', on);
   islandArt.classList.toggle('spin', on);
   playBtn.innerHTML = on ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
@@ -1101,10 +1101,15 @@ player.addEventListener('ended', () => {
 });
 player.addEventListener('timeupdate', () => {
   syncLyric(false);
+  if (seekDragging) return;
   seekFill.style.width = (player.duration ? player.currentTime / player.duration * 100 : 0) + '%';
   curEl.textContent = fmt(player.currentTime);
 });
 player.addEventListener('loadedmetadata', () => { durEl.textContent = fmt(player.duration); });
+player.addEventListener('seeked', () => {
+  seekDragging = false;
+  if (seekCommitTimer) { clearTimeout(seekCommitTimer); seekCommitTimer = null; }
+});
 player.addEventListener('error', () => {
   const err = player.error;
   /* code 1 是我们自己切线路时主动中止旧请求，不算失败 */
@@ -1167,23 +1172,12 @@ function toggleFav(i) {
   if (favs.has(k)) favs.delete(k); else favs.add(k);
   saveFavs();
   syncFavButton();
-  renderQueue();
 }
 
 const modeBtn = document.getElementById('mode-btn');
 const modeLabel = document.getElementById('mode-label');
 const modeStatus = document.getElementById('mode-status');
 const favBtn = document.getElementById('fav-btn');
-const queueBtn = document.getElementById('queue-btn');
-const queueDrawer = document.getElementById('queue-drawer');
-const queueMask = document.getElementById('queue-mask');
-const queueClose = document.getElementById('queue-close');
-const queueList = document.getElementById('queue-list');
-const qInput = document.getElementById('q-input');
-const qCount = document.getElementById('q-count');
-const qKugouLinks = document.querySelectorAll('.js-kugou-search');
-const qTabs = Array.from(document.querySelectorAll('.q-tab'));
-let qFilter = 'all', qQuery = '';
 
 function syncMode() {
   const m = MODE_META[playMode];
@@ -1208,82 +1202,7 @@ function syncFavButton() {
 }
 favBtn.addEventListener('click', e => { e.stopPropagation(); toggleFav(idx); });
 
-function escHtml(s) {
-  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-function kugouSearchUrl(q) {
-  let key = (q || '').trim();
-  if (!key) {
-    const current = TRACKS[idx];
-    key = current ? current.t + ' ' + current.a : '鞠婧祎';
-  }
-  return 'https://www.kugou.com/yy/html/search.html#searchKey=' + encodeURIComponent(key);
-}
-function renderQueue() {
-  if (!queueList) return;
-  const q = qQuery.trim().toLowerCase();
-  const rows = TRACKS.map((tr, i) => ({ tr, i })).filter(({ tr, i }) => {
-    if (qFilter === 'fav' && !isFav(i)) return false;
-    if (q && !(tr.t.toLowerCase().includes(q) || tr.a.toLowerCase().includes(q))) return false;
-    return true;
-  });
-  qCount.textContent = (q || qFilter === 'fav') ? rows.length + ' / ' + TRACKS.length + ' 首' : TRACKS.length + ' 首';
-  const kugouUrl = kugouSearchUrl(qQuery);
-  qKugouLinks.forEach(link => { link.href = kugouUrl; });
-  if (!rows.length) {
-    queueList.innerHTML = '<div class="q-empty">' + (qFilter === 'fav' ? '还没有喜欢的歌<br>点列表里的小爱心收藏' : '本地曲库没有匹配的歌<br>可以点右上角去酷狗搜') + '</div>';
-    return;
-  }
-  queueList.innerHTML = rows.map(({ tr, i }) => {
-    const fav = isFav(i);
-    return '<div class="q-item' + (i === idx ? ' active' : '') + (i === idx && playing ? ' playing' : '') + '" data-i="' + i + '" role="button" tabindex="0">'
-      + '<img class="q-cover" src="' + COVERS[i] + '" alt="" loading="lazy" decoding="async">'
-      + '<div class="q-meta"><div class="q-name">' + escHtml(tr.t) + '</div><div class="q-artist">' + escHtml(tr.a) + '</div></div>'
-      + '<div class="q-right"><span class="q-eq"><i></i><i></i><i></i></span>'
-      + '<span class="q-fav' + (fav ? ' on' : '') + '" data-fav="' + i + '" role="button" aria-label="收藏"><i class="' + (fav ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i></span>'
-      + '</div></div>';
-  }).join('');
-}
-function updateQueueActive() {
-  if (!queueList) return;
-  queueList.querySelectorAll('.q-item').forEach(el => {
-    const i = Number(el.dataset.i);
-    el.classList.toggle('active', i === idx);
-    el.classList.toggle('playing', i === idx && playing);
-  });
-}
-queueList.addEventListener('click', e => {
-  const favEl = e.target.closest('[data-fav]');
-  if (favEl) { e.stopPropagation(); toggleFav(Number(favEl.dataset.fav)); return; }
-  const item = e.target.closest('.q-item');
-  if (item) { e.stopPropagation(); loadTrack(Number(item.dataset.i), true); }
-});
-queueList.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' && e.key !== ' ') return;
-  const item = e.target.closest('.q-item');
-  if (item) { e.preventDefault(); loadTrack(Number(item.dataset.i), true); }
-});
-
-function setQueue(open) {
-  queueDrawer.classList.toggle('open', open);
-  queueMask.classList.toggle('open', open);
-  queueDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-  if (open) { renderQueue(); setTimeout(() => qInput.focus(), 260); }
-}
-queueBtn.addEventListener('click', e => { e.stopPropagation(); setQueue(!queueDrawer.classList.contains('open')); });
-document.getElementById('music-search-btn').addEventListener('click', e => { e.stopPropagation(); setQueue(true); qInput.focus(); });
-queueClose.addEventListener('click', () => setQueue(false));
-queueMask.addEventListener('click', () => setQueue(false));
-qInput.addEventListener('input', () => { qQuery = qInput.value; renderQueue(); });
-qTabs.forEach(tab => tab.addEventListener('click', () => {
-  qFilter = tab.dataset.filter;
-  qTabs.forEach(t => t.classList.toggle('active', t === tab));
-  renderQueue();
-}));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && queueDrawer.classList.contains('open')) setQueue(false); });
-
 syncMode();
-renderQueue();
 
 
 /* ================= 液面歌词 ================= */
@@ -1434,21 +1353,53 @@ spectrum();
 /* 手机上降低刷新频率，少占主线程 */
 setInterval(spectrum, IS_MOBILE ? 60 : 33);
 
-/* 进度 / 音量拖动 */
-function bindBar(bar, fill, cb) {
-  const set = e => {
-    const r = bar.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    fill.style.width = (p * 100) + '%';
-    cb(p);
-  };
+/* 进度 / 音量拖动：拖动时只更新预览，松手后只 seek 一次，避免边拖边写 currentTime 造成卡顿和回弹 */
+function bindBar(bar, fill, commit, preview) {
   let down = false;
-  bar.addEventListener('pointerdown', e => { down = true; set(e); bar.setPointerCapture(e.pointerId); });
-  bar.addEventListener('pointermove', e => { if (down) set(e); });
-  bar.addEventListener('pointerup', () => down = false);
-  bar.addEventListener('pointercancel', () => down = false);
+  let p = 0;
+  const ratioFromEvent = e => {
+    const r = bar.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  };
+  const paint = value => { fill.style.width = (value * 100) + '%'; };
+  bar.addEventListener('pointerdown', e => {
+    down = true;
+    p = ratioFromEvent(e);
+    bar.classList.add('dragging');
+    if (bar === seekBar) seekDragging = true;
+    paint(p);
+    if (preview) preview(p);
+    try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!down) return;
+    p = ratioFromEvent(e);
+    paint(p);
+    if (preview) preview(p);
+  });
+  const finish = e => {
+    if (!down) return;
+    if (e && e.type === 'pointerup') {
+      p = ratioFromEvent(e);
+      paint(p);
+      commit(p);
+    }
+    down = false;
+    bar.classList.remove('dragging');
+    if (bar === seekBar) {
+      if (seekCommitTimer) clearTimeout(seekCommitTimer);
+      seekCommitTimer = setTimeout(() => { seekDragging = false; }, 800);
+    }
+  };
+  bar.addEventListener('pointerup', finish);
+  bar.addEventListener('pointercancel', finish);
 }
-bindBar(seekBar, seekFill, p => { if (player.duration) player.currentTime = p * player.duration; });
+bindBar(
+  seekBar,
+  seekFill,
+  p => { if (player.duration) player.currentTime = p * player.duration; },
+  p => { if (player.duration) curEl.textContent = fmt(p * player.duration); }
+);
 bindBar(volBar, volFill, p => { volume = p; player.volume = p; });
 
 /* 初始化：先把第一首准备好，等用户点播放 */
