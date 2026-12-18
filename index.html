@@ -269,20 +269,27 @@
   @keyframes lyrSheen{0%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
   @media (max-width:768px){.lyr-view{height:140px}.lyr-surface{height:60px}.lyr-list{padding:51px 0}.lyr-list .ln{line-height:2.35}}
 
-  .post-list{display:flex;flex-direction:column;gap:11px}
-  .post-card{display:block;border-radius:var(--r-md);padding:19px 22px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px -18px rgba(0,0,0,.9);backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);transition:transform .4s cubic-bezier(.22,.9,.3,1),background .35s,border-color .35s,box-shadow .35s}
-  .post-card:hover{transform:translateX(4px);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border-color:rgba(140,200,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px -20px rgba(10,120,255,.7)}
+  .post-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .post-card{display:block;height:100%;position:relative;overflow:hidden;border-radius:var(--r-md);padding:20px 22px 22px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px -18px rgba(0,0,0,.9);backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);transition:transform .4s cubic-bezier(.22,.9,.3,1),background .35s,border-color .35s,box-shadow .35s}
+  a.post-card:hover{transform:translateY(-4px);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border-color:rgba(140,200,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px -20px rgba(10,120,255,.7)}
   .post-card .meta{font-size:.74rem;color:var(--ink-3);display:flex;gap:.8rem;align-items:center;letter-spacing:.02em}
-  .post-card .meta .tag{color:#8fd0ff}
-  .post-card h3{font-size:1.03rem;font-weight:600;color:#fff;margin:.5rem 0 .3rem;letter-spacing:-.006em}
-  .post-card p{font-size:.87rem;color:var(--ink-2);margin:0}
+  .post-card .meta .tag{display:inline-flex;align-items:center;gap:.42rem;color:#9ed8ff;padding:4px 9px;border-radius:999px;background:rgba(110,190,255,.1);border:1px solid rgba(140,210,255,.16)}
+  .post-card .meta .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:#8fd0ff;box-shadow:0 0 9px rgba(143,208,255,.9)}
+  .post-card h3{font-size:1.03rem;font-weight:600;color:#fff;margin:.72rem 0 .38rem;letter-spacing:-.006em;padding-right:34px}
+  .post-card p{font-size:.87rem;line-height:1.72;color:var(--ink-2);margin:0}
+  .post-card .card-deco{position:absolute;right:18px;top:18px;font-size:42px;line-height:1;color:#c7e6ff;opacity:.1;pointer-events:none}
+  .post-card .card-more{display:inline-flex;align-items:center;gap:.42rem;margin-top:.9rem;font-size:.78rem;color:#9ed8ff}
 
   .link-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-  .link-card{display:flex;gap:.9rem;align-items:center;border-radius:var(--r-md);padding:15px 17px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px -18px rgba(0,0,0,.9);backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);transition:transform .4s cubic-bezier(.22,.9,.3,1),background .35s,box-shadow .35s}
+  .link-card{display:flex;gap:.9rem;align-items:center;border-radius:var(--r-md);padding:16px 18px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px -18px rgba(0,0,0,.9);backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);transition:transform .4s cubic-bezier(.22,.9,.3,1),background .35s,box-shadow .35s}
   .link-card:hover{transform:translateY(-4px);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 44px -20px rgba(0,0,0,.95)}
   .link-card .ico{width:46px;height:46px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:#d8efff;background:linear-gradient(160deg,rgba(120,200,255,.45),rgba(10,120,255,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px -10px rgba(10,120,255,.9)}
+  .link-card .ico svg{width:18px;height:18px;fill:currentColor;display:block}
+  .link-card .link-text{min-width:0}
   .link-card .name{color:#fff;font-size:.95rem;font-weight:500}
-  .link-card .desc{font-size:.78rem;color:var(--ink-3)}
+  .link-card .desc{font-size:.78rem;line-height:1.5;margin-top:.12rem;color:var(--ink-3)}
+  .link-card .link-arrow{margin-left:auto;flex:none;color:rgba(210,235,255,.42);font-size:.78rem;transition:color .25s,transform .25s}
+  .link-card:hover .link-arrow{color:#cdeaff;transform:translate(2px,-2px)}
 
   .sidebar{position:sticky;top:84px;align-self:start;padding-top:22px}
   .profile{overflow:hidden;text-align:center;border-radius:var(--r-xl)}
@@ -368,6 +375,7 @@
     .navbar-wrap{padding:10px 12px 0}
     .nav-menu{gap:15px}
     .nav-menu .hide-sm{display:none}
+    .post-list{grid-template-columns:1fr}
     .link-grid{grid-template-columns:1fr}
     .wall-stage{height:270px}
     .cover{width:148px;height:148px;margin:-74px 0 0 -74px}
@@ -584,27 +592,54 @@
 
     <section class="card glass" id="posts">
       <span class="lens"></span><span class="sheen"></span>
-      <h2><i class="fa-solid fa-box-archive"></i>最新文章</h2>
+      <h2><i class="fa-solid fa-clapperboard"></i>最近在做</h2>
       <div class="post-list">
-        <a class="post-card" href="#">
-          <div class="meta"><span>2026-12-14</span><span class="tag">#随笔</span></div>
-          <h3>文章标题占位一</h3>
-          <p>这里放一段文章摘要，介绍这篇记录写了什么，吸引点进来看完整内容。</p>
-        </a>
-        <a class="post-card" href="#">
-          <div class="meta"><span>2026-12-08</span><span class="tag">#故事片段</span></div>
-          <h3>文章标题占位二</h3>
-          <p>这里放一段文章摘要，可以是故事试写、人物小传或者一个还没成形的开头。</p>
+        <article class="post-card">
+          <i class="fa-solid fa-clapperboard card-deco" aria-hidden="true"></i>
+          <div class="meta"><span class="tag">剪辑中</span></div>
+          <h3>把心动片段剪成视频</h3>
+          <p>慢慢调节奏、字幕和转场，把喜欢的画面和瞬间留下来。</p>
+        </article>
+        <article class="post-card">
+          <i class="fa-solid fa-pen-nib card-deco" aria-hidden="true"></i>
+          <div class="meta"><span class="tag">写故事</span></div>
+          <h3>在脑海里搭一个世界</h3>
+          <p>大纲、人物和片段都在慢慢打磨，不急着给所有故事一个结局。</p>
+        </article>
+        <a class="post-card" href="#music">
+          <i class="fa-solid fa-headphones card-deco" aria-hidden="true"></i>
+          <div class="meta"><span class="tag">循环中</span></div>
+          <h3>最近的 BGM</h3>
+          <p>写东西和剪视频时放歌，让熟悉的旋律陪着自己慢慢推进。</p>
+          <span class="card-more">去音乐角落 <i class="fa-solid fa-arrow-right"></i></span>
         </a>
       </div>
     </section>
 
     <section class="card glass" id="links">
       <span class="lens"></span><span class="sheen"></span>
-      <h2><i class="fa-solid fa-link"></i>友情链接</h2>
+      <h2><i class="fa-solid fa-paper-plane"></i>找到我</h2>
       <div class="link-grid">
-        <a class="link-card" href="#"><div class="ico"><i class="fa-solid fa-globe"></i></div><div><div class="name">友站名称一</div><div class="desc">一句关于这位朋友的介绍</div></div></a>
-        <a class="link-card" href="#"><div class="ico"><i class="fa-solid fa-star"></i></div><div><div class="name">友站名称二</div><div class="desc">一句关于这位朋友的介绍</div></div></a>
+        <a class="link-card" href="https://summer-dc.github.io/dongzhi-jiujiu-jiang/" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-brands fa-github"></i></div>
+          <div class="link-text"><div class="name">网站主页</div><div class="desc">打开这里的最新版本</div></div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="link-card" href="mailto:tianfeiggy@gmail.com">
+          <div class="ico"><i class="fa-solid fa-envelope"></i></div>
+          <div class="link-text"><div class="name">邮箱</div><div class="desc">合作、来信和日常碎碎念</div></div>
+          <i class="fa-solid fa-arrow-right link-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="link-card" href="https://www.douyin.com/jingxuan" target="_blank" rel="noopener">
+          <div class="ico"><svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></div>
+          <div class="link-text"><div class="name">抖音精选</div><div class="desc">刷点热门片段和剪辑灵感</div></div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="link-card" href="https://space.bilibili.com/1032999456?spm_id_from=333.1007.0.0" target="_blank" rel="noopener">
+          <div class="ico"><i class="fa-brands fa-bilibili"></i></div>
+          <div class="link-text"><div class="name">B站空间</div><div class="desc">剪辑、舞台片段和视频更新</div></div>
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
+        </a>
       </div>
     </section>
   </div>
@@ -627,8 +662,8 @@
         <a href="#about"><i class="fa-solid fa-circle-info"></i>关于我</a>
         <a href="#music"><i class="fa-solid fa-music"></i>音乐角落</a>
         <a href="#tv"><i class="fa-solid fa-tv"></i>电视剧</a>
-        <a href="#posts"><i class="fa-solid fa-box-archive"></i>文章</a>
-        <a href="#links"><i class="fa-solid fa-link"></i>友情链接</a>
+        <a href="#posts"><i class="fa-solid fa-clapperboard"></i>动态</a>
+        <a href="#links"><i class="fa-solid fa-paper-plane"></i>联系</a>
       </nav>
     </div>
   </aside>
