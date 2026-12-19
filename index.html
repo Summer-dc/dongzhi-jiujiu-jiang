@@ -488,6 +488,45 @@
   .mem-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;background:rgba(255,255,255,.1)}
   .mem-lb-nav.prev{left:24px}.mem-lb-nav.next{right:24px}
   .mem-lb-nav:hover{transform:translateY(-50%) scale(1.05)}
+  .mem-head-actions{display:flex;align-items:center;gap:10px;flex:none}
+  .mem-upload.is-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+  .mem-upload.is-busy{opacity:.58;pointer-events:none}
+  .mem-upload-panel{margin:14px 2px 0;padding:14px 15px 13px;border-radius:18px;border:1px solid rgba(150,210,255,.18);
+    background:rgba(8,15,28,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .mem-up-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:rgba(245,249,255,.9);font-size:.78rem}
+  .mem-up-top span{color:rgba(210,228,255,.58);font-variant-numeric:tabular-nums}
+  .mem-up-track{height:7px;margin:10px 0 8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.09)}
+  .mem-up-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#55b8ff,#8b7dff);
+    box-shadow:0 0 16px rgba(95,178,255,.7);transition:width .28s ease}
+  .mem-upload-panel p{margin:0;color:rgba(220,232,255,.58);font-size:.72rem;line-height:1.65}
+  .mem-upload-panel.error{border-color:rgba(255,132,132,.34)}
+  .mem-upload-panel.error p{color:rgba(255,190,190,.86)}
+  .mem-modal{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;padding:22px;
+    background:rgba(3,7,12,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .mem-modal.open{opacity:1;pointer-events:auto}
+  .mem-modal-card{position:relative;width:min(470px,94vw);max-height:90vh;overflow-y:auto;padding:27px 26px 23px;border-radius:25px;
+    color:#eef6ff;background:linear-gradient(160deg,rgba(20,31,52,.96),rgba(10,15,27,.97));
+    border:1px solid rgba(165,215,255,.2);box-shadow:0 42px 100px -24px rgba(0,0,0,.9)}
+  .mem-modal-x{position:absolute;right:16px;top:15px;width:34px;height:34px;border:0;border-radius:50%;
+    background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+  .mem-modal-kicker{font-size:.62rem;letter-spacing:.22em;color:rgba(174,220,255,.58);margin-bottom:7px}
+  .mem-modal-card h3{margin:0 0 9px;font-size:1.22rem}
+  .mem-modal-card>p{margin:0 0 18px;color:rgba(220,232,255,.62);font-size:.76rem;line-height:1.75}
+  .mem-field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+  .mem-field span{font-size:.74rem;color:rgba(230,240,255,.72)}
+  .mem-field input{height:42px;padding:0 13px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(4,9,18,.46);color:#fff;outline:0;font-size:.82rem}
+  .mem-field input:focus{border-color:rgba(125,200,255,.48);box-shadow:0 0 0 3px rgba(80,165,255,.12)}
+  .mem-field-row{display:grid;grid-template-columns:1fr 132px;gap:11px}
+  .mem-check{display:flex;align-items:flex-start;gap:9px;margin:2px 0 14px;color:rgba(220,232,255,.62);font-size:.74rem;line-height:1.55;cursor:pointer}
+  .mem-check input{margin-top:2px;accent-color:#58a6ff}
+  .mem-modal-msg{min-height:18px;margin-bottom:10px;font-size:.74rem;line-height:1.6;color:rgba(255,196,196,.88)}
+  .mem-modal-msg.ok{color:rgba(178,242,214,.9)}
+  .mem-modal-actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .mem-modal-actions a{color:rgba(158,211,255,.82);font-size:.74rem;text-decoration:none;border-bottom:1px solid rgba(158,211,255,.25)}
+  .mem-modal-submit{height:40px;padding:0 18px;border:0;border-radius:14px;color:#fff;font-size:.8rem;cursor:pointer;
+    background:linear-gradient(150deg,#3d8df2,#6659df);box-shadow:0 12px 26px -12px rgba(75,145,255,.9)}
+  .mem-modal-submit:disabled{opacity:.6;cursor:wait}
   @media (max-width:768px){
     #album{padding:24px 17px 22px;border-radius:28px}
     .mem-head{gap:14px}
@@ -495,8 +534,11 @@
     .mem-play{align-self:flex-end}
     .mem-orbit-copy{width:min(280px,56%)}
     .mem-orbit-copy .cn{font-size:.9rem;line-height:1.65}
+    .mem-head-actions{gap:7px}
     .mem-upload{width:42px;padding:0;justify-content:center;font-size:0}
     .mem-upload i{font-size:14px}
+    .mem-modal-card{padding:24px 19px 20px}
+    .mem-field-row{grid-template-columns:1fr 104px}
     .mem-toolbar{align-items:stretch}
     .mem-modes{width:100%;overflow-x:auto;scrollbar-width:none}
     .mem-modes::-webkit-scrollbar{display:none}
@@ -738,8 +780,11 @@
           <h2><i class="fa-solid fa-images"></i>生命的年轮</h2>
           <p class="mem-sub">把平常的天空、猫、路边的风和镜头里的自己收进同一片年轮。可以按年份寻找，也可以换一种排列慢慢看。</p>
         </div>
-        <label class="mem-upload" for="memFile"><i class="fa-solid fa-plus"></i>临时选照片</label>
-        <input id="memFile" type="file" accept="image/*" multiple hidden>
+        <div class="mem-head-actions">
+          <button class="mem-upload is-ghost" id="memGhSettings" type="button"><i class="fa-brands fa-github"></i><span>相册连接</span></button>
+          <label class="mem-upload" id="memPickLabel" for="memFile"><i class="fa-solid fa-plus"></i><span>上传照片</span></label>
+          <input id="memFile" type="file" accept="image/*" multiple hidden>
+        </div>
       </div>
 
       <div class="mem-toolbar">
@@ -760,6 +805,15 @@
         <button class="mem-play" id="memPlay" type="button"><i class="fa-solid fa-play"></i><span>自动演示</span></button>
       </div>
 
+      <div class="mem-upload-panel" id="memUploadPanel" hidden>
+        <div class="mem-up-top">
+          <b id="memUpTitle">正在准备照片</b>
+          <span id="memUpCount">0 / 0</span>
+        </div>
+        <div class="mem-up-track"><i id="memUpBar"></i></div>
+        <p id="memUpMsg">照片会先在本机压缩，再逐张提交到 GitHub。</p>
+      </div>
+
       <div class="mem-stage" id="memStage" aria-live="polite"></div>
 
       <div class="mem-caption-bar">
@@ -773,7 +827,7 @@
           <button id="memNext" type="button" aria-label="下一张"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
-      <p class="mem-note">当前先用网站已有图片做效果预览；点「临时选照片」可从本机加入图片，仅在当前浏览器预览，不会自动上传。</p>
+      <p class="mem-note">点「上传照片」可从手机相册或电脑文件夹逐张加入；首次使用需要连接一次有仓库写入权限的 GitHub Token。照片会压缩后提交到仓库，GitHub Pages 通常在 1 分钟左右更新。</p>
 
       <div class="mem-lightbox" id="memLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="照片大图查看">
         <button class="mem-lb-close" id="memLbClose" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
@@ -786,6 +840,43 @@
           </figcaption>
         </figure>
         <button class="mem-lb-nav next" id="memLbNext" type="button" aria-label="下一张"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <div class="mem-modal" id="memGhModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="连接 GitHub 相册仓库">
+        <form class="mem-modal-card" id="memGhForm">
+          <button class="mem-modal-x" id="memGhClose" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+          <div class="mem-modal-kicker">GITHUB ALBUM STORAGE</div>
+          <h3>连接相册仓库</h3>
+          <p>Token 只在当前浏览器里用于调用 GitHub 接口，不会写进网页源码。建议使用只授权这一个仓库、权限为 Contents 读写的短期 Fine-grained Token。</p>
+
+          <label class="mem-field">
+            <span>仓库 owner</span>
+            <input id="memGhOwner" type="text" value="Summer-dc" autocomplete="off" required>
+          </label>
+          <div class="mem-field-row">
+            <label class="mem-field">
+              <span>仓库名</span>
+              <input id="memGhRepo" type="text" value="dongzhi-jiujiu-jiang" autocomplete="off" required>
+            </label>
+            <label class="mem-field narrow">
+              <span>分支</span>
+              <input id="memGhBranch" type="text" value="main" autocomplete="off" required>
+            </label>
+          </div>
+          <label class="mem-field">
+            <span>GitHub Token</span>
+            <input id="memGhToken" type="password" placeholder="github_pat_..." autocomplete="off" required>
+          </label>
+          <label class="mem-check">
+            <input id="memGhRemember" type="checkbox">
+            <span>在这个浏览器记住连接（公共电脑不要勾选）</span>
+          </label>
+          <div class="mem-modal-msg" id="memGhMsg"></div>
+          <div class="mem-modal-actions">
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">如何创建 Token？</a>
+            <button class="mem-modal-submit" id="memGhSave" type="submit">测试并保存</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -1726,9 +1817,27 @@ addEventListener('resize', () => { resize(); init(); });
   const lbTitle = $('#memLbTitle');
   const lbDesc = $('#memLbDesc');
   const lbCount = $('#memLbCount');
+  const uploadPanel = $('#memUploadPanel');
+  const uploadTitle = $('#memUpTitle');
+  const uploadCount = $('#memUpCount');
+  const uploadBar = $('#memUpBar');
+  const uploadMsg = $('#memUpMsg');
+  const pickLabel = $('#memPickLabel');
+  const ghSettingsBtn = document.getElementById('memGhSettings');
+  const ghModal = document.getElementById('memGhModal');
+  const ghForm = document.getElementById('memGhForm');
+  const ghClose = document.getElementById('memGhClose');
+  const ghOwner = document.getElementById('memGhOwner');
+  const ghRepo = document.getElementById('memGhRepo');
+  const ghBranch = document.getElementById('memGhBranch');
+  const ghTokenInput = document.getElementById('memGhToken');
+  const ghRemember = document.getElementById('memGhRemember');
+  const ghMsg = document.getElementById('memGhMsg');
+  const ghSave = document.getElementById('memGhSave');
 
   // 避免相册卡片的 overflow 和 backdrop-filter 限制大图弹层。
   document.body.appendChild(lightbox);
+  document.body.appendChild(ghModal);
 
   const LINES = [
     { title: '抬头可见的天空', desc: '云经过的时候，也值得停下来看一眼。', tags: ['天空', '日常'] },
@@ -1753,6 +1862,10 @@ addEventListener('resize', () => { resize(); init(); });
   });
 
   let photos = demoPhotos;
+  let remoteUserPhotos = [];
+  let manifestSha = null;
+  let uploadQueue = [];
+  let uploading = false;
   const state = { year: 'all', query: '', mode: 'scatter', cursor: 0 };
   let lightboxIndex = 0;
   let playTimer = null;
@@ -2013,26 +2126,414 @@ addEventListener('resize', () => { resize(); init(); });
     }
   }
 
-  function addLocalFiles(fileList) {
-    const images = [...fileList].filter((file) => file.type.startsWith('image/'));
-    if (!images.length) return;
+  const GH_CONFIG_KEY = 'dongzhiAlbumGhConfigV1';
+  const GH_TOKEN_KEY = 'dongzhiAlbumGhTokenV1';
+  const MANIFEST_PATH = 'assets/album/manifest.json';
 
-    const added = images.map((file) => ({
-      src: URL.createObjectURL(file),
-      year: new Date().getFullYear(),
-      title: (file.name || '新的瞬间').replace(/\.[^.]+$/, ''),
-      desc: '这是本次从本机选入的预览照片，刷新页面前可以一直查看。',
-      tags: ['临时', '本机'],
-      local: true
-    }));
+  const readStoredJson = (key) => {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
+  };
 
-    photos = [...added, ...photos];
+  const storedConfig = readStoredJson(GH_CONFIG_KEY);
+  const ghConfig = {
+    owner: storedConfig.owner || 'Summer-dc',
+    repo: storedConfig.repo || 'dongzhi-jiujiu-jiang',
+    branch: storedConfig.branch || 'main'
+  };
+  let ghToken = sessionStorage.getItem(GH_TOKEN_KEY) || localStorage.getItem(GH_TOKEN_KEY) || '';
+  let uploadStats = { done: 0, total: 0, failed: 0 };
+  let hidePanelTimer = null;
+
+  ghOwner.value = ghConfig.owner;
+  ghRepo.value = ghConfig.repo;
+  ghBranch.value = ghConfig.branch;
+  ghTokenInput.value = ghToken;
+  ghRemember.checked = Boolean(localStorage.getItem(GH_TOKEN_KEY));
+
+  function openGhModal(message = '', ok = false) {
+    ghMsg.textContent = message;
+    ghMsg.classList.toggle('ok', ok);
+    ghModal.classList.add('open');
+    ghModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => ghTokenInput.value ? ghTokenInput.focus() : ghOwner.focus(), 80);
+  }
+
+  function closeGhModal() {
+    ghModal.classList.remove('open');
+    ghModal.setAttribute('aria-hidden', 'true');
+    if (!lightbox.classList.contains('open')) document.body.style.overflow = '';
+  }
+
+  function setUploadPanel({ visible = true, error = false, title = '', count = '', progress = null, message = '' }) {
+    uploadPanel.hidden = !visible;
+    uploadPanel.classList.toggle('error', error);
+    if (title) uploadTitle.textContent = title;
+    if (count) uploadCount.textContent = count;
+    if (progress !== null) uploadBar.style.width = `${Math.max(0, Math.min(100, progress))}%`;
+    if (message) uploadMsg.textContent = message;
+  }
+
+  function ghApiUrl(path) {
+    return `https://api.github.com${path}`;
+  }
+
+  function contentsApiPath(filePath) {
+    const encoded = filePath.split('/').map(encodeURIComponent).join('/');
+    return `/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encoded}`;
+  }
+
+  async function ghRequest(path, options = {}) {
+    const response = await fetch(ghApiUrl(path), {
+      method: options.method || 'GET',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${ghToken}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(options.body ? { 'Content-Type': 'application/json; charset=utf-8' } : {})
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    const text = await response.text();
+    let data = {};
+    try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
+    if (!response.ok) {
+      const error = new Error(data.message || `GitHub 请求失败（${response.status}）`);
+      error.status = response.status;
+      error.data = data;
+      throw error;
+    }
+    return data;
+  }
+
+  function loadImageElement(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(image);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('照片读取失败，可能是浏览器不支持这张图片格式。'));
+      };
+      image.src = url;
+    });
+  }
+
+  async function compressPhoto(file) {
+    let source;
+    let bitmap = null;
+    try {
+      if ('createImageBitmap' in window) {
+        try {
+          bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          source = bitmap;
+        } catch {
+          source = await loadImageElement(file);
+        }
+      } else {
+        source = await loadImageElement(file);
+      }
+
+      const originalWidth = source.width || source.naturalWidth;
+      const originalHeight = source.height || source.naturalHeight;
+      const attempts = [
+        { max: 2200, quality: 0.84 },
+        { max: 1800, quality: 0.76 },
+        { max: 1400, quality: 0.68 },
+        { max: 1000, quality: 0.58 }
+      ];
+
+      let blob = null;
+      let chosen = null;
+      for (const option of attempts) {
+        const scale = Math.min(1, option.max / Math.max(originalWidth, originalHeight));
+        const width = Math.max(1, Math.round(originalWidth * scale));
+        const height = Math.max(1, Math.round(originalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, width, height);
+        context.drawImage(source, 0, 0, width, height);
+        blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', option.quality));
+        chosen = { width, height, quality: option.quality };
+        if (blob && blob.size <= 760 * 1024) break;
+      }
+
+      if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+      if (!blob) throw new Error('照片压缩失败。');
+      if (blob.size > 900 * 1024) {
+        throw new Error('压缩后的照片仍超过 GitHub 单文件上传限制，请换一张分辨率更低的图片。');
+      }
+      return { blob, ...chosen };
+    } catch (error) {
+      if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+      throw error;
+    }
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => reject(new Error('照片编码失败。'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function safeTitle(fileName) {
+    const base = (fileName || '新的瞬间').replace(/\.[^.]+$/, '');
+    return base.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 56) || '新的瞬间';
+  }
+
+  function photoYear(file) {
+    const time = Number(file.lastModified);
+    if (Number.isFinite(time) && time > 0) {
+      const year = new Date(time).getFullYear();
+      if (year >= 1990 && year <= 2100) return year;
+    }
+    return new Date().getFullYear();
+  }
+
+  async function uploadImageToGitHub(file) {
+    const year = photoYear(file);
+    const title = safeTitle(file.name);
+    const randomId = Math.random().toString(36).slice(2, 8);
+    const fileName = `album-${Date.now()}-${randomId}.jpg`;
+    const filePath = `assets/album/${year}/${fileName}`;
+    const compressed = await compressPhoto(file);
+    const content = await blobToBase64(compressed.blob);
+
+    await ghRequest(contentsApiPath(filePath), {
+      method: 'PUT',
+      body: {
+        message: `上传相册照片：${title}`,
+        branch: ghConfig.branch,
+        content
+      }
+    });
+
+    return {
+      title,
+      year,
+      filePath,
+      bytes: compressed.blob.size,
+      objectUrl: URL.createObjectURL(compressed.blob)
+    };
+  }
+
+  async function getManifestForWrite() {
+    try {
+      const data = await ghRequest(contentsApiPath(MANIFEST_PATH));
+      manifestSha = data.sha;
+      const binary = Uint8Array.from(atob(String(data.content || '').replace(/\s/g, '')), (char) => char.charCodeAt(0));
+      const parsed = JSON.parse(new TextDecoder().decode(binary));
+      return Array.isArray(parsed.photos) ? parsed : { version: 1, photos: [] };
+    } catch (error) {
+      if (error.status === 404) {
+        manifestSha = null;
+        return { version: 1, photos: [] };
+      }
+      throw error;
+    }
+  }
+
+  async function saveManifest(newItems) {
+    const manifest = await getManifestForWrite();
+    const existing = Array.isArray(manifest.photos) ? manifest.photos : [];
+    const bySrc = new Map();
+    [...newItems, ...existing].forEach((item) => {
+      if (item && item.src) bySrc.set(item.src, item);
+    });
+    const nextManifest = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      photos: [...bySrc.values()]
+    };
+    const content = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(nextManifest, null, 2))));
+
+    await ghRequest(contentsApiPath(MANIFEST_PATH), {
+      method: 'PUT',
+      body: {
+        message: `更新相册清单：${newItems.length} 张照片`,
+        branch: ghConfig.branch,
+        content,
+        ...(manifestSha ? { sha: manifestSha } : {})
+      }
+    });
+    remoteUserPhotos = nextManifest.photos;
+  }
+
+  function addUploadedPhotoToView(result) {
+    const photo = {
+      src: result.objectUrl,
+      year: result.year,
+      title: result.title,
+      desc: '已经提交到 GitHub；线上页面会在 Pages 部署后显示永久图片。',
+      tags: ['我的上传', String(result.year)],
+      uploaded: true
+    };
+    photos = [photo, ...photos];
     state.year = 'all';
     state.query = '';
     state.cursor = 0;
     searchInput.value = '';
     renderYears();
     render();
+  }
+
+  async function processUploadQueue() {
+    if (uploading) return;
+    if (!ghToken) {
+      openGhModal('请先填写有 Contents 读写权限的 GitHub Token，保存后会继续上传。');
+      return;
+    }
+
+    uploading = true;
+    uploadStats = { done: 0, total: uploadQueue.length, failed: 0 };
+    pickLabel.classList.add('is-busy');
+    if (hidePanelTimer) clearTimeout(hidePanelTimer);
+    setUploadPanel({
+      visible: true,
+      error: false,
+      title: '正在上传照片',
+      count: `0 / ${uploadStats.total}`,
+      progress: 2,
+      message: '照片会先在本机压缩，再逐张提交到 GitHub。'
+    });
+
+    const uploadedItems = [];
+    const errors = [];
+
+    while (uploadQueue.length) {
+      const file = uploadQueue[0];
+      const index = uploadStats.done + uploadStats.failed + 1;
+      try {
+        setUploadPanel({
+          title: `正在处理第 ${index} 张`,
+          count: `${uploadStats.done} 成功 / ${uploadStats.failed} 失败`,
+          progress: Math.round(((index - 1) / uploadStats.total) * 92),
+          message: `压缩并上传：${safeTitle(file.name)}`
+        });
+
+        const result = await uploadImageToGitHub(file);
+        uploadQueue.shift();
+        uploadStats.done += 1;
+        uploadedItems.push({
+          src: result.filePath.replace(/^assets\//, ''),
+          year: result.year,
+          title: result.title,
+          desc: '从本机相册上传的瞬间。',
+          tags: ['我的上传', String(result.year)],
+          uploadedAt: new Date().toISOString()
+        });
+        addUploadedPhotoToView(result);
+
+        setUploadPanel({
+          count: `${uploadStats.done} 成功 / ${uploadStats.failed} 失败`,
+          progress: Math.round(((uploadStats.done + uploadStats.failed) / uploadStats.total) * 92),
+          message: `已提交：${result.title}`
+        });
+      } catch (error) {
+        if (error.status === 401 || error.status === 403) {
+          uploading = false;
+          pickLabel.classList.remove('is-busy');
+          setUploadPanel({
+            error: true,
+            title: 'GitHub 授权失败',
+            message: `${error.message}。队列已保留，请检查 Token 权限后重试。`
+          });
+          openGhModal('Token 无效、权限不足或触发限流。请使用只授权本仓库且有 Contents 读写权限的 Token。');
+          return;
+        }
+
+        uploadQueue.shift();
+        uploadStats.failed += 1;
+        errors.push(`${safeTitle(file.name)}：${error.message}`);
+        setUploadPanel({
+          error: true,
+          count: `${uploadStats.done} 成功 / ${uploadStats.failed} 失败`,
+          progress: Math.round(((uploadStats.done + uploadStats.failed) / uploadStats.total) * 92),
+          message: `这一张没有成功：${error.message}`
+        });
+      }
+    }
+
+    try {
+      if (uploadedItems.length) {
+        setUploadPanel({
+          title: '正在更新相册清单',
+          progress: 96,
+          message: '照片文件已提交，正在写入 manifest.json…'
+        });
+        await saveManifest(uploadedItems);
+      }
+
+      setUploadPanel({
+        error: uploadStats.failed > 0,
+        title: uploadStats.failed ? '部分照片上传完成' : '全部上传完成',
+        count: `${uploadStats.done} 成功 / ${uploadStats.failed} 失败`,
+        progress: 100,
+        message: uploadStats.failed
+          ? `成功 ${uploadStats.done} 张，失败 ${uploadStats.failed} 张。${errors.slice(0, 2).join('；')}`
+          : `已提交 ${uploadStats.done} 张。GitHub Pages 通常在 1 分钟左右更新，刷新后可从相册清单读取。`
+      });
+    } catch (error) {
+      setUploadPanel({
+        error: true,
+        title: '照片已上传，但清单更新失败',
+        progress: 100,
+        message: `${error.message}。照片文件已经进入仓库，稍后可重新上传清单或让助手补写 manifest。`
+      });
+    } finally {
+      uploading = false;
+      pickLabel.classList.remove('is-busy');
+      if (!uploadStats.failed && uploadedItems.length) {
+        hidePanelTimer = setTimeout(() => {
+          if (!uploading) uploadPanel.hidden = true;
+        }, 9000);
+      }
+    }
+  }
+
+  function enqueueFiles(fileList) {
+    const images = [...(fileList || [])].filter((file) => file.type.startsWith('image/'));
+    if (!images.length) return;
+    if (hidePanelTimer) clearTimeout(hidePanelTimer);
+    uploadQueue.push(...images);
+
+    if (!ghToken) {
+      uploadStats.total = uploadQueue.length;
+      setUploadPanel({
+        error: true,
+        title: '等待连接 GitHub',
+        count: `${uploadQueue.length} 张待上传`,
+        progress: 0,
+        message: '连接成功后会自动开始上传。'
+      });
+      openGhModal('首次上传需要填写 GitHub Token；保存后会自动处理已选择的照片。');
+      return;
+    }
+    processUploadQueue();
+  }
+
+  async function loadRemoteAlbum() {
+    try {
+      const response = await fetch(`assets/album/manifest.json?${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) return;
+      const manifest = await response.json();
+      if (!Array.isArray(manifest.photos) || !manifest.photos.length) return;
+      remoteUserPhotos = manifest.photos.filter((photo) => photo && photo.src);
+      photos = [...remoteUserPhotos, ...demoPhotos];
+      renderYears();
+      render();
+    } catch {
+      // 没有清单或 Pages 尚未更新时，继续显示演示照片。
+    }
   }
 
   root.querySelectorAll('.mem-mode').forEach((button) => {
@@ -2062,8 +2563,67 @@ addEventListener('resize', () => { resize(); init(); });
   });
 
   fileInput.addEventListener('change', (event) => {
-    addLocalFiles(event.target.files);
+    enqueueFiles(event.target.files);
     event.target.value = '';
+  });
+
+  ghSettingsBtn.addEventListener('click', () => {
+    openGhModal(ghToken ? 'Token 只保存在当前浏览器；重新填写可替换旧 Token。' : '');
+  });
+  ghClose.addEventListener('click', closeGhModal);
+  ghModal.addEventListener('click', (event) => {
+    if (event.target === ghModal) closeGhModal();
+  });
+
+  ghForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    ghConfig.owner = ghOwner.value.trim();
+    ghConfig.repo = ghRepo.value.trim();
+    ghConfig.branch = ghBranch.value.trim() || 'main';
+    ghToken = ghTokenInput.value.trim();
+
+    if (!ghConfig.owner || !ghConfig.repo || !ghConfig.branch || !ghToken) {
+      ghMsg.textContent = '请把仓库信息和 Token 填写完整。';
+      ghMsg.classList.remove('ok');
+      return;
+    }
+
+    ghSave.disabled = true;
+    ghSave.textContent = '正在验证…';
+    ghMsg.classList.remove('ok');
+    ghMsg.textContent = '正在检查 Token 和仓库写入权限…';
+
+    try {
+      await ghRequest('/user');
+      const repo = await ghRequest(`/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}`);
+      if (repo.permissions && repo.permissions.push === false) {
+        throw new Error('这个 Token 对当前仓库没有写入权限，请把 Contents 权限设置为 Read and write。');
+      }
+
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+      if (ghRemember.checked) {
+        localStorage.setItem(GH_TOKEN_KEY, ghToken);
+        sessionStorage.removeItem(GH_TOKEN_KEY);
+      } else {
+        sessionStorage.setItem(GH_TOKEN_KEY, ghToken);
+        localStorage.removeItem(GH_TOKEN_KEY);
+      }
+
+      ghMsg.classList.add('ok');
+      ghMsg.textContent = '连接成功。';
+      setTimeout(() => {
+        closeGhModal();
+        if (uploadQueue.length && !uploading) processUploadQueue();
+      }, 650);
+    } catch (error) {
+      ghMsg.classList.remove('ok');
+      ghMsg.textContent = error.status === 401
+        ? 'Token 无效或已过期，请重新生成。'
+        : error.message;
+    } finally {
+      ghSave.disabled = false;
+      ghSave.textContent = '测试并保存';
+    }
   });
 
   ['dragenter', 'dragover'].forEach((type) => {
@@ -2080,10 +2640,14 @@ addEventListener('resize', () => { resize(); init(); });
     });
   });
   stage.addEventListener('drop', (event) => {
-    if (event.dataTransfer?.files) addLocalFiles(event.dataTransfer.files);
+    if (event.dataTransfer?.files) enqueueFiles(event.dataTransfer.files);
   });
 
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && ghModal.classList.contains('open')) {
+      closeGhModal();
+      return;
+    }
     if (!lightbox.classList.contains('open')) return;
     if (event.key === 'Escape') closeLightbox();
     if (event.key === 'ArrowLeft') { lightboxIndex -= 1; updateLightbox(); }
@@ -2100,6 +2664,7 @@ addEventListener('resize', () => { resize(); init(); });
 
   renderYears();
   render();
+  loadRemoteAlbum();
 })();
 </script>
 </body>
