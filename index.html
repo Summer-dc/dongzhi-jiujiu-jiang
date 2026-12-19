@@ -408,6 +408,112 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 
+  /* ===== 生命年轮相册 ===== */
+  #album{padding:34px 34px 30px;overflow:hidden}
+  .mem-head{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:20px}
+  .mem-kicker{font-size:.68rem;letter-spacing:.24em;color:rgba(190,225,255,.62);text-transform:uppercase;margin-bottom:7px}
+  #album h2{margin:0 0 8px}
+  .mem-sub{color:var(--ink-2);font-size:.9rem;line-height:1.8;max-width:680px;margin:0}
+  .mem-upload{flex:none;height:42px;padding:0 17px;border-radius:16px;display:inline-flex;align-items:center;gap:8px;
+    color:#eaf6ff;font-size:.82rem;cursor:pointer;border:1px solid rgba(160,215,255,.24);
+    background:linear-gradient(150deg,rgba(77,166,255,.24),rgba(126,110,255,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:.25s}
+  .mem-upload:hover{transform:translateY(-1px);background:linear-gradient(150deg,rgba(77,166,255,.34),rgba(126,110,255,.2))}
+  .mem-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .mem-modes{display:flex;gap:4px;padding:5px;border-radius:18px;background:rgba(8,13,24,.38);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 8px rgba(0,0,0,.22)}
+  .mem-mode{height:36px;padding:0 15px;border:0;border-radius:13px;background:transparent;color:rgba(235,242,255,.68);font-size:.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.25s;white-space:nowrap}
+  .mem-mode i{font-size:.76rem}
+  .mem-mode:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .mem-mode.active{color:#fff;background:linear-gradient(150deg,rgba(52,137,255,.92),rgba(89,105,235,.88));box-shadow:0 10px 24px -10px rgba(64,145,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+  .mem-search{min-width:230px;flex:0 1 280px;height:40px;border-radius:15px;display:flex;align-items:center;gap:9px;padding:0 13px;
+    background:rgba(8,13,24,.34);border:1px solid rgba(255,255,255,.1);color:rgba(220,232,255,.5)}
+  .mem-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#fff;font-size:.82rem}
+  .mem-search input::placeholder{color:rgba(220,232,255,.42)}
+  .mem-filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px}
+  .mem-years{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 5px;-webkit-overflow-scrolling:touch}
+  .mem-years::-webkit-scrollbar{display:none}
+  .mem-chip{flex:none;height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.055);color:rgba(235,242,255,.66);font-size:.76rem;cursor:pointer;transition:.22s}
+  .mem-chip:hover{color:#fff;border-color:rgba(150,210,255,.3)}
+  .mem-chip.active{color:#fff;border-color:rgba(130,205,255,.38);background:linear-gradient(150deg,rgba(45,122,226,.82),rgba(42,91,126,.72));box-shadow:0 8px 20px -10px rgba(60,170,255,.9)}
+  .mem-play{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:rgba(245,248,255,.86);font-size:.76rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .mem-play:hover{background:rgba(255,255,255,.13)}
+  .mem-stage{position:relative;height:620px;margin-top:14px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);
+    background:
+      radial-gradient(circle at 50% 42%,rgba(170,220,255,.13),transparent 34%),
+      linear-gradient(180deg,rgba(244,248,246,.1),rgba(226,235,238,.055) 52%,rgba(8,14,24,.2));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -30px 80px rgba(0,0,0,.18)}
+  .mem-stage.dragover{outline:2px dashed rgba(145,215,255,.72);outline-offset:-8px;background-color:rgba(50,130,220,.16)}
+  .mem-stage-hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(235,244,255,.62);text-align:center;padding:30px}
+  .mem-stage-hint i{font-size:2rem;color:rgba(180,225,255,.7)}
+  .mem-photo{position:absolute;margin:0;padding:7px 7px 22px;border-radius:13px;background:linear-gradient(180deg,#fbfaf6,#e9e7df);
+    box-shadow:0 18px 34px -14px rgba(0,0,0,.62),0 4px 10px rgba(0,0,0,.28);cursor:pointer;overflow:hidden;
+    transition:transform .34s cubic-bezier(.22,.9,.3,1),box-shadow .34s;will-change:transform;user-select:none}
+  .mem-photo:hover{transform:translate(-50%,-50%) rotate(0deg) scale(1.08)!important;z-index:40!important;
+    box-shadow:0 30px 54px -16px rgba(0,0,0,.78),0 0 0 2px rgba(190,230,255,.35)}
+  .mem-photo img{width:100%;height:100%;object-fit:cover;border-radius:8px;background:#20242c;pointer-events:none}
+  .mem-photo .mem-badge{position:absolute;left:12px;bottom:5px;font-size:.58rem;letter-spacing:.08em;color:#77756e;font-weight:600}
+  .mem-orbit-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,68%);text-align:center;pointer-events:none;z-index:1}
+  .mem-orbit-copy .en{font-size:.62rem;letter-spacing:.24em;color:rgba(220,238,255,.52);text-transform:uppercase}
+  .mem-orbit-copy .cn{margin-top:8px;font-family:"Noto Sans SC",sans-serif;font-size:1.05rem;line-height:1.8;color:rgba(248,250,255,.86);text-shadow:0 2px 18px rgba(0,0,0,.5)}
+  .mem-stack-card{position:absolute;left:50%;top:50%;width:min(292px,62%);aspect-ratio:4/5;padding:9px 9px 34px;border-radius:18px;
+    background:linear-gradient(180deg,#fbfaf6,#e8e5dc);box-shadow:0 30px 60px -20px rgba(0,0,0,.72);cursor:pointer;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s}
+  .mem-stack-card img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+  .mem-stack-card .mem-badge{position:absolute;left:16px;bottom:10px;color:#77756e;font-size:.68rem}
+  .mem-gallery{position:absolute;inset:0;display:flex;align-items:center;gap:20px;padding:42px 34px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(180,220,255,.35) transparent}
+  .mem-gallery .mem-photo{position:relative;left:auto;top:auto;transform:none!important;flex:0 0 238px;height:338px;scroll-snap-align:center}
+  .mem-gallery .mem-photo:hover{transform:translateY(-8px) rotate(0deg) scale(1.02)!important}
+  .mem-caption-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:15px}
+  .mem-caption-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .mem-caption-title strong{font-size:.95rem;color:#fff}
+  .mem-caption-title span{font-size:.72rem;color:var(--ink-3)}
+  .mem-nav{display:flex;align-items:center;gap:9px;flex:none}
+  .mem-nav button,.mem-lb-nav{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.22s}
+  .mem-nav button:hover,.mem-lb-nav:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+  .mem-nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+  .mem-index{font-size:.74rem;color:rgba(235,242,255,.58);min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+  .mem-note{margin:12px 2px 0;font-size:.72rem;line-height:1.7;color:rgba(220,232,255,.46)}
+  .mem-lightbox{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:28px;
+    background:rgba(3,7,12,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .28s}
+  .mem-lightbox.open{opacity:1;pointer-events:auto}
+  .mem-lb-figure{width:min(820px,88vw);max-height:88vh;margin:0;padding:14px 14px 18px;border-radius:22px;background:#f4f1e8;
+    box-shadow:0 44px 100px -24px rgba(0,0,0,.9);transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.22,.9,.3,1)}
+  .mem-lightbox.open .mem-lb-figure{transform:none}
+  .mem-lb-img-wrap{height:min(66vh,680px);border-radius:14px;overflow:hidden;background:#151820}
+  .mem-lb-img-wrap img{width:100%;height:100%;object-fit:contain;background:#11151d}
+  .mem-lb-caption{display:flex;justify-content:space-between;gap:18px;padding:15px 6px 2px;color:#292a2e}
+  .mem-lb-caption b{display:block;font-size:.95rem;margin-bottom:3px}
+  .mem-lb-caption span{font-size:.76rem;color:#77736a;line-height:1.6}
+  .mem-lb-count{flex:none;font-size:.76rem;color:#8a867c;font-variant-numeric:tabular-nums}
+  .mem-lb-close{position:absolute;right:24px;top:22px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer}
+  .mem-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;background:rgba(255,255,255,.1)}
+  .mem-lb-nav.prev{left:24px}.mem-lb-nav.next{right:24px}
+  .mem-lb-nav:hover{transform:translateY(-50%) scale(1.05)}
+  @media (max-width:768px){
+    #album{padding:24px 17px 22px;border-radius:28px}
+    .mem-head{gap:14px}
+    .mem-filter-row{flex-direction:column;align-items:stretch;gap:9px}
+    .mem-play{align-self:flex-end}
+    .mem-orbit-copy{width:min(280px,56%)}
+    .mem-orbit-copy .cn{font-size:.9rem;line-height:1.65}
+    .mem-upload{width:42px;padding:0;justify-content:center;font-size:0}
+    .mem-upload i{font-size:14px}
+    .mem-toolbar{align-items:stretch}
+    .mem-modes{width:100%;overflow-x:auto;scrollbar-width:none}
+    .mem-modes::-webkit-scrollbar{display:none}
+    .mem-mode{flex:1;justify-content:center;padding:0 11px;font-size:.74rem}
+    .mem-search{flex-basis:100%;min-width:0}
+    .mem-stage{height:540px;border-radius:22px}
+    .mem-gallery{padding:30px 18px;gap:14px}
+    .mem-gallery .mem-photo{flex-basis:196px;height:282px}
+    .mem-caption-bar{align-items:flex-start}
+    .mem-lb-nav{width:38px;height:38px;top:auto;bottom:18px}
+    .mem-lb-nav.prev{left:18px}.mem-lb-nav.next{right:18px}
+    .mem-lb-close{right:16px;top:16px}
+    .mem-lb-figure{width:94vw;padding:10px 10px 14px}
+    .mem-lb-caption{flex-direction:column;gap:5px}
+  }
+  @media (prefers-reduced-motion:reduce){.mem-photo,.mem-stack-card,.mem-lightbox,.mem-lb-figure{transition:none!important}}
+
   /* ===== 手机首屏：导航换行、人物竖版构图、压缩纵向间距 ===== */
   @media (max-width:768px){
     section{scroll-margin-top:112px}
@@ -521,6 +627,7 @@
       <li><a href="#about">关于</a></li>
       <li><a href="#music">音乐</a></li>
       <li><a href="#tv">电视剧</a></li>
+      <li><a href="#album">相册</a></li>
       <li><a href="#posts">动态</a></li>
       <li><a href="#links">联系</a></li>
     </ul>
@@ -622,6 +729,66 @@
       </div>
     </section>
 
+    <!-- 年轮相册 -->
+    <section class="card glass" id="album">
+      <span class="lens"></span><span class="sheen"></span>
+      <div class="mem-head">
+        <div>
+          <div class="mem-kicker">LIFE IN RINGS</div>
+          <h2><i class="fa-solid fa-images"></i>生命的年轮</h2>
+          <p class="mem-sub">把平常的天空、猫、路边的风和镜头里的自己收进同一片年轮。可以按年份寻找，也可以换一种排列慢慢看。</p>
+        </div>
+        <label class="mem-upload" for="memFile"><i class="fa-solid fa-plus"></i>临时选照片</label>
+        <input id="memFile" type="file" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="mem-toolbar">
+        <div class="mem-modes" role="tablist" aria-label="相册排列方式">
+          <button class="mem-mode active" type="button" data-mode="scatter"><i class="fa-solid fa-shapes"></i>散落</button>
+          <button class="mem-mode" type="button" data-mode="ring"><i class="fa-solid fa-circle-notch"></i>环形</button>
+          <button class="mem-mode" type="button" data-mode="stack"><i class="fa-solid fa-layer-group"></i>堆叠</button>
+          <button class="mem-mode" type="button" data-mode="gallery"><i class="fa-solid fa-film"></i>展廊</button>
+        </div>
+        <label class="mem-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="memSearch" type="search" placeholder="搜索天空、猫、日常或年份" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="mem-filter-row">
+        <div class="mem-years" id="memYears" aria-label="按年份筛选"></div>
+        <button class="mem-play" id="memPlay" type="button"><i class="fa-solid fa-play"></i><span>自动演示</span></button>
+      </div>
+
+      <div class="mem-stage" id="memStage" aria-live="polite"></div>
+
+      <div class="mem-caption-bar">
+        <div class="mem-caption-title">
+          <strong id="memYearTitle">全部时光</strong>
+          <span id="memCount">正在整理照片…</span>
+        </div>
+        <div class="mem-nav">
+          <button id="memPrev" type="button" aria-label="上一张"><i class="fa-solid fa-chevron-left"></i></button>
+          <span class="mem-index" id="memIndex">0 / 0</span>
+          <button id="memNext" type="button" aria-label="下一张"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <p class="mem-note">当前先用网站已有图片做效果预览；点「临时选照片」可从本机加入图片，仅在当前浏览器预览，不会自动上传。</p>
+
+      <div class="mem-lightbox" id="memLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="照片大图查看">
+        <button class="mem-lb-close" id="memLbClose" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
+        <button class="mem-lb-nav prev" id="memLbPrev" type="button" aria-label="上一张"><i class="fa-solid fa-chevron-left"></i></button>
+        <figure class="mem-lb-figure">
+          <div class="mem-lb-img-wrap"><img id="memLbImg" alt=""></div>
+          <figcaption class="mem-lb-caption">
+            <div><b id="memLbTitle"></b><span id="memLbDesc"></span></div>
+            <span class="mem-lb-count" id="memLbCount"></span>
+          </figcaption>
+        </figure>
+        <button class="mem-lb-nav next" id="memLbNext" type="button" aria-label="下一张"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
     <section class="card glass" id="posts">
       <span class="lens"></span><span class="sheen"></span>
       <h2><i class="fa-solid fa-clapperboard"></i>最近在做</h2>
@@ -694,6 +861,7 @@
         <a href="#about"><i class="fa-solid fa-circle-info"></i>关于我</a>
         <a href="#music"><i class="fa-solid fa-music"></i>音乐角落</a>
         <a href="#tv"><i class="fa-solid fa-tv"></i>电视剧</a>
+        <a href="#album"><i class="fa-solid fa-images"></i>年轮相册</a>
         <a href="#posts"><i class="fa-solid fa-clapperboard"></i>动态</a>
         <a href="#links"><i class="fa-solid fa-paper-plane"></i>联系</a>
       </nav>
@@ -1535,6 +1703,404 @@ function draw(now) {
 }
 resize(); init(); requestAnimationFrame(draw);
 addEventListener('resize', () => { resize(); init(); });
+</script>
+
+<script>
+(() => {
+  const root = document.getElementById('album');
+  if (!root) return;
+
+  const $ = (selector) => root.querySelector(selector);
+  const stage = $('#memStage');
+  const yearsBox = $('#memYears');
+  const searchInput = $('#memSearch');
+  const playBtn = $('#memPlay');
+  const yearTitle = $('#memYearTitle');
+  const countText = $('#memCount');
+  const indexText = $('#memIndex');
+  const prevBtn = $('#memPrev');
+  const nextBtn = $('#memNext');
+  const fileInput = $('#memFile');
+  const lightbox = $('#memLightbox');
+  const lbImg = $('#memLbImg');
+  const lbTitle = $('#memLbTitle');
+  const lbDesc = $('#memLbDesc');
+  const lbCount = $('#memLbCount');
+
+  // 避免相册卡片的 overflow 和 backdrop-filter 限制大图弹层。
+  document.body.appendChild(lightbox);
+
+  const LINES = [
+    { title: '抬头可见的天空', desc: '云经过的时候，也值得停下来看一眼。', tags: ['天空', '日常'] },
+    { title: '平常的一帧', desc: '普通的日子里，也藏着值得留下的细节。', tags: ['生活', '细节'] },
+    { title: '以风为背景', desc: '把镜头前的这一刻，慢慢收进年轮。', tags: ['风景', '风'] },
+    { title: '遇见一只猫', desc: '它路过的瞬间，也被一起收藏。', tags: ['动物', '日常'] },
+    { title: '一片绿意', desc: '安静的颜色，衬着此刻的呼吸。', tags: ['植物', '自然'] },
+    { title: '一层片刻，一层生活', desc: '有些画面不惊天动地，却会在以后突然想起。', tags: ['片刻', '生活'] },
+    { title: '让每个瞬间慢慢展开', desc: '散落的照片，最后会连成自己的时间。', tags: ['年轮', '纪念'] }
+  ];
+
+  const demoPhotos = Array.from({ length: 21 }, (_, i) => {
+    const line = LINES[i % LINES.length];
+    return {
+      src: `assets/covers/c${String(i + 1).padStart(2, '0')}.jpg`,
+      year: 2022 + (i % 5),
+      title: `${line.title} · ${String(i + 1).padStart(2, '0')}`,
+      desc: line.desc,
+      tags: line.tags,
+      demo: true
+    };
+  });
+
+  let photos = demoPhotos;
+  const state = { year: 'all', query: '', mode: 'scatter', cursor: 0 };
+  let lightboxIndex = 0;
+  let playTimer = null;
+
+  const random = (seed) => {
+    const value = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+    return value - Math.floor(value);
+  };
+
+  const getFiltered = () => {
+    const q = state.query.trim().toLowerCase();
+    return photos.filter((photo) => {
+      const yearMatched = state.year === 'all' || photo.year === Number(state.year);
+      if (!yearMatched) return false;
+      if (!q) return true;
+      const haystack = [photo.title, photo.desc, photo.year, ...(photo.tags || [])]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  };
+
+  const makePhoto = (photo, index, extraClass = '') => {
+    const figure = document.createElement('figure');
+    figure.className = `mem-photo ${extraClass}`.trim();
+
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.title || '记忆照片';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    const badge = document.createElement('span');
+    badge.className = 'mem-badge';
+    badge.textContent = photo.year;
+
+    figure.append(img, badge);
+    figure.addEventListener('click', () => openLightbox(index));
+    return figure;
+  };
+
+  const renderYears = () => {
+    const years = [...new Set(photos.map((p) => p.year))].sort((a, b) => a - b);
+    yearsBox.innerHTML = '';
+    ['all', ...years].forEach((year) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `mem-chip${state.year === year ? ' active' : ''}`;
+      button.dataset.year = String(year);
+      button.textContent = year === 'all' ? '全部' : String(year);
+      button.addEventListener('click', () => {
+        state.year = year === 'all' ? 'all' : Number(year);
+        state.cursor = 0;
+        renderYears();
+        render();
+      });
+      yearsBox.appendChild(button);
+    });
+  };
+
+  const renderScatter = (items, width, isMobile) => {
+    const limit = isMobile ? 30 : 56;
+    items.slice(0, limit).forEach((photo, i) => {
+      const seed = i + photo.year * 31;
+      const cardWidth = isMobile ? 72 + random(seed) * 34 : 96 + random(seed) * 50;
+      const card = makePhoto(photo, i);
+      card.style.width = `${cardWidth}px`;
+      card.style.height = `${cardWidth * 1.18}px`;
+      card.style.left = `${8 + random(seed + 2) * 84}%`;
+      card.style.top = `${10 + random(seed + 5) * 78}%`;
+      card.style.zIndex = String(10 + Math.floor(random(seed + 8) * 20));
+      card.style.transform = `translate(-50%, -50%) rotate(${(random(seed + 11) - 0.5) * 15}deg)`;
+      stage.appendChild(card);
+    });
+  };
+
+  const renderRing = (items, width, height, isMobile) => {
+    const count = Math.min(items.length, isMobile ? 16 : 22);
+    const radiusX = Math.min(width * 0.36, isMobile ? 145 : 232);
+    const radiusY = Math.min(height * 0.34, isMobile ? 145 : 198);
+
+    items.slice(0, count).forEach((photo, i) => {
+      const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+      const cardWidth = isMobile ? 66 + random(i + photo.year) * 18 : 84 + random(i + photo.year) * 28;
+      const card = makePhoto(photo, i);
+      card.style.width = `${cardWidth}px`;
+      card.style.height = `${cardWidth * 1.18}px`;
+      card.style.left = `${width / 2 + Math.cos(angle) * radiusX - cardWidth / 2}px`;
+      card.style.top = `${height / 2 + Math.sin(angle) * radiusY - cardWidth * 0.59}px`;
+      card.style.zIndex = String(8 + Math.floor(random(i + 4) * 16));
+      card.style.transform = `rotate(${(random(i + 9) - 0.5) * 9}deg)`;
+      stage.appendChild(card);
+    });
+
+    const center = document.createElement('div');
+    center.className = 'mem-orbit-copy';
+    const en = document.createElement('div');
+    en.className = 'en';
+    en.textContent = 'LIFE IN RINGS';
+    const cn = document.createElement('div');
+    cn.className = 'cn';
+    const current = items[state.cursor] || items[0];
+    cn.textContent = current ? current.desc : '让每个瞬间，慢慢展开。';
+    center.append(en, cn);
+    stage.appendChild(center);
+  };
+
+  const renderStack = (items) => {
+    const total = items.length;
+    [3, 2, 1, 0].forEach((offset) => {
+      const index = (state.cursor + offset) % total;
+      const card = makePhoto(items[index], index, 'mem-stack-card');
+      const rotate = offset === 0 ? 0 : (random(index + offset + 20) - 0.5) * 10;
+      card.style.zIndex = String(30 - offset);
+      card.style.opacity = offset === 3 ? '0' : '1';
+      card.style.pointerEvents = offset === 0 ? 'auto' : 'none';
+      card.style.transform = `translate(-50%, -50%) translate(${offset * 9}px, ${offset * 11}px) rotate(${rotate}deg) scale(${1 - offset * 0.045})`;
+      stage.appendChild(card);
+    });
+  };
+
+  const renderGallery = (items) => {
+    const track = document.createElement('div');
+    track.className = 'mem-gallery';
+
+    items.forEach((photo, i) => {
+      track.appendChild(makePhoto(photo, i));
+    });
+    stage.appendChild(track);
+
+    let scrollFrame = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        const cards = [...track.children];
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = state.cursor;
+        let bestDistance = Infinity;
+        cards.forEach((card, i) => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const distance = Math.abs(cardCenter - center);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = i;
+          }
+        });
+        state.cursor = best;
+        updateMeta(items);
+      });
+    }, { passive: true });
+
+    requestAnimationFrame(() => {
+      const active = track.children[state.cursor];
+      if (!active) return;
+      const targetLeft = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
+      track.scrollTo({ left: targetLeft, behavior: 'auto' });
+    });
+  };
+
+  function updateMeta(items) {
+    const total = items.length;
+    yearTitle.textContent = state.year === 'all' ? '全部时光' : `${state.year} 年的年轮`;
+    const modeNames = { scatter: '散落模式', ring: '环形模式', stack: '堆叠模式', gallery: '展廊模式' };
+    countText.textContent = total
+      ? `${total} 个瞬间 · ${modeNames[state.mode]}`
+      : '还没有符合条件的照片';
+    indexText.textContent = total ? `${state.cursor + 1} / ${total}` : '0 / 0';
+    prevBtn.disabled = total < 2;
+    nextBtn.disabled = total < 2;
+  }
+
+  function render() {
+    const items = getFiltered();
+    state.cursor = Math.min(state.cursor, Math.max(0, items.length - 1));
+    stage.className = `mem-stage mem-${state.mode}`;
+    stage.innerHTML = '';
+
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'mem-stage-hint';
+      empty.innerHTML = '<i class="fa-regular fa-images"></i><b>这里还没有对应的瞬间</b><span>换个年份或关键词，也可以临时选入本机照片。</span>';
+      stage.appendChild(empty);
+      updateMeta(items);
+      return;
+    }
+
+    const width = stage.clientWidth || 800;
+    const height = stage.clientHeight || 620;
+    const isMobile = width < 640;
+
+    if (state.mode === 'scatter') renderScatter(items, width, isMobile);
+    if (state.mode === 'ring') renderRing(items, width, height, isMobile);
+    if (state.mode === 'stack') renderStack(items);
+    if (state.mode === 'gallery') renderGallery(items);
+    updateMeta(items);
+  }
+
+  function updateLightbox() {
+    const items = getFiltered();
+    if (!items.length) return closeLightbox();
+    lightboxIndex = (lightboxIndex + items.length) % items.length;
+    const photo = items[lightboxIndex];
+    lbImg.src = photo.src;
+    lbImg.alt = photo.title || '照片大图';
+    lbTitle.textContent = photo.title || '未命名瞬间';
+    lbDesc.textContent = photo.desc || '';
+    lbCount.textContent = `${lightboxIndex + 1} / ${items.length}`;
+  }
+
+  function openLightbox(index) {
+    const items = getFiltered();
+    if (!items.length) return;
+    lightboxIndex = (index + items.length) % items.length;
+    updateLightbox();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    stopPlay();
+  }
+
+  function stopPlay() {
+    clearInterval(playTimer);
+    playTimer = null;
+    state.playing = false;
+    playBtn.innerHTML = '<i class="fa-solid fa-play"></i><span>自动演示</span>';
+  }
+
+  function startPlay() {
+    const items = getFiltered();
+    if (items.length < 2) return;
+    openLightbox(state.cursor);
+    state.playing = true;
+    playBtn.innerHTML = '<i class="fa-solid fa-pause"></i><span>暂停演示</span>';
+    playTimer = setInterval(() => {
+      lightboxIndex += 1;
+      updateLightbox();
+    }, 3200);
+  }
+
+  function moveCursor(delta) {
+    const items = getFiltered();
+    if (!items.length) return;
+
+    if (state.mode === 'stack') {
+      state.cursor = (state.cursor + delta + items.length) % items.length;
+      render();
+    } else if (state.mode === 'gallery') {
+      const track = $('.mem-gallery');
+      if (track) track.scrollBy({ left: delta * 260, behavior: 'smooth' });
+    } else {
+      openLightbox((state.cursor + delta + items.length) % items.length);
+    }
+  }
+
+  function addLocalFiles(fileList) {
+    const images = [...fileList].filter((file) => file.type.startsWith('image/'));
+    if (!images.length) return;
+
+    const added = images.map((file) => ({
+      src: URL.createObjectURL(file),
+      year: new Date().getFullYear(),
+      title: (file.name || '新的瞬间').replace(/\.[^.]+$/, ''),
+      desc: '这是本次从本机选入的预览照片，刷新页面前可以一直查看。',
+      tags: ['临时', '本机'],
+      local: true
+    }));
+
+    photos = [...added, ...photos];
+    state.year = 'all';
+    state.query = '';
+    state.cursor = 0;
+    searchInput.value = '';
+    renderYears();
+    render();
+  }
+
+  root.querySelectorAll('.mem-mode').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.mode = button.dataset.mode;
+      state.cursor = 0;
+      root.querySelectorAll('.mem-mode').forEach((item) => item.classList.toggle('active', item === button));
+      render();
+    });
+  });
+
+  searchInput.addEventListener('input', (event) => {
+    state.query = event.target.value;
+    state.cursor = 0;
+    render();
+  });
+
+  prevBtn.addEventListener('click', () => moveCursor(-1));
+  nextBtn.addEventListener('click', () => moveCursor(1));
+  playBtn.addEventListener('click', () => state.playing ? closeLightbox() : startPlay());
+  document.getElementById('memLbClose').addEventListener('click', closeLightbox);
+  document.getElementById('memLbPrev').addEventListener('click', () => { lightboxIndex -= 1; updateLightbox(); });
+  document.getElementById('memLbNext').addEventListener('click', () => { lightboxIndex += 1; updateLightbox(); });
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  fileInput.addEventListener('change', (event) => {
+    addLocalFiles(event.target.files);
+    event.target.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach((type) => {
+    stage.addEventListener(type, (event) => {
+      event.preventDefault();
+      stage.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach((type) => {
+    stage.addEventListener(type, (event) => {
+      event.preventDefault();
+      if (type === 'dragleave' && event.target !== stage) return;
+      stage.classList.remove('dragover');
+    });
+  });
+  stage.addEventListener('drop', (event) => {
+    if (event.dataTransfer?.files) addLocalFiles(event.dataTransfer.files);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') { lightboxIndex -= 1; updateLightbox(); }
+    if (event.key === 'ArrowRight') { lightboxIndex += 1; updateLightbox(); }
+  });
+
+  let resizeFrame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      if (['scatter', 'ring', 'stack'].includes(state.mode)) render();
+    });
+  }, { passive: true });
+
+  renderYears();
+  render();
+})();
 </script>
 </body>
 </html>
