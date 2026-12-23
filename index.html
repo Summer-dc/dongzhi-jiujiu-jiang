@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>冬枝啾啾姜 · 液态玻璃</title>
-<meta name="description" content="冬枝啾啾姜的个人主页：雪夜少女背景、3D 鱼眼专辑墙、液面歌词与灵动岛播放器，23 首单曲循环。">
+<title>冬枝啾啾姜 · 个人主页</title>
+<meta name="description" content="冬枝啾啾姜的个人主页：写故事、剪视频、听歌，收藏喜欢的瞬间。">
 <meta name="theme-color" content="#0a0f18">
 <meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://summer-dc.github.io/dongzhi-jiujiu-jiang/">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="冬枝啾啾姜 · 液态玻璃">
-<meta property="og:description" content="新晋未开始的小作家，慢慢攒故事，等雪落满枝。">
-<meta property="og:image" content="assets/bg-girl.webp">
+<meta property="og:url" content="https://summer-dc.github.io/dongzhi-jiujiu-jiang/">
+<meta property="og:site_name" content="冬枝啾啾姜">
+<meta property="og:title" content="冬枝啾啾姜 · 个人主页">
+<meta property="og:description" content="写故事、剪视频、听歌，收藏喜欢的瞬间。这里是一小块只属于我的自留地。">
+<meta property="og:image" content="https://summer-dc.github.io/dongzhi-jiujiu-jiang/assets/bg-girl.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
@@ -324,6 +327,23 @@
   .modal input:focus{border-color:rgba(120,200,255,.75);background:rgba(255,255,255,.14);box-shadow:0 0 0 4px rgba(10,132,255,.22),inset 0 1px 0 rgba(255,255,255,.3)}
   .modal input::placeholder{color:var(--ink-3)}
   .modal-tip{margin:12px 4px 2px;color:var(--ink-3);font-size:.78rem}
+  .modal{max-height:86vh;overflow-y:auto}
+  .modal-results{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+  .modal-results:empty{display:none}
+  .modal-result{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:10px 13px;border:0;border-radius:14px;background:rgba(255,255,255,.06);color:#eaf3ff;font-family:inherit;cursor:pointer;transition:background .2s,transform .2s}
+  .modal-result:hover,.modal-result.active{background:rgba(120,190,255,.22)}
+  .modal-result .r-kind{flex:none;font-size:.66rem;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:rgba(120,190,255,.18);color:#bfe2ff}
+  .modal-result .r-title{font-size:.88rem;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .modal-result .r-desc{font-size:.72rem;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+  .modal-result .r-main{min-width:0;flex:1}
+  .mail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+  .mail-addr{display:inline-flex;align-items:center;gap:.55rem;font-size:.84rem;color:var(--ink-2);word-break:break-all}
+  .mail-copy{display:inline-flex;align-items:center;gap:.45rem;padding:8px 14px;border:1px solid rgba(160,210,255,.26);border-radius:999px;background:rgba(120,190,255,.12);color:#dcefff;font-size:.76rem;font-family:inherit;cursor:pointer;transition:background .2s,transform .2s}
+  .mail-copy:hover{background:rgba(120,190,255,.24);transform:translateY(-1px)}
+  .mail-copy.done{background:rgba(140,230,190,.2);border-color:rgba(140,230,190,.4);color:#d9ffec}
+  .site-disclaimer{max-width:680px;margin:10px auto 0;font-size:.7rem;line-height:1.75;color:var(--ink-3)}
+  .mem-token-hint{margin:2px 0 14px;font-size:.72rem;line-height:1.65;color:rgba(190,215,255,.62)}
+  body:not(.is-admin) .admin-only{display:none!important}
 
   /* ===== 灵动岛 ===== */
   .island{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;width:min(440px,calc(100vw - 32px));padding:10px;border-radius:32px;display:flex;flex-direction:column;transition:width .55s cubic-bezier(.22,.9,.3,1),border-radius .55s cubic-bezier(.22,.9,.3,1),padding .45s}
@@ -679,22 +699,21 @@
 
 <header class="banner" id="top">
   <div class="hero-avatar"><img src="assets/avatar.jpg" alt="头像"></div>
-  <div class="hero-name">冬枝啾啾姜</div>
-  <div class="hero-tag"><span id="typed"></span><span class="cursor"></span></div>
+  <h1 class="hero-name">冬枝啾啾姜</h1>
+  <div class="hero-tag"><span id="typed">慢慢攒故事，等雪落满枝</span><span class="cursor"></span></div>
   <div class="hero-actions">
     <a class="btn btn-primary" href="#music">听点音乐 <i class="fa-solid fa-music" style="font-size:11px"></i></a>
     <a class="btn btn-ghost" href="#about">关于我</a>
   </div>
   <div class="hero-social">
-    <a href="https://summer-dc.github.io/dongzhi-jiujiu-jiang/" target="_blank" rel="noopener" aria-label="我的网站"><i class="fa-brands fa-github"></i></a>
+    <a href="https://github.com/Summer-dc" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
     <a href="mailto:tianfeiggy@gmail.com" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
-    <a href="https://www.douyin.com/jingxuan" target="_blank" rel="noopener" aria-label="抖音"><svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></a>
-    <a href="https://space.bilibili.com/1032999456?spm_id_from=333.1007.0.0" target="_blank" rel="noopener" aria-label="B站"><i class="fa-brands fa-bilibili"></i></a>
+    <a href="https://space.bilibili.com/1032999456" target="_blank" rel="noopener" aria-label="B站"><i class="fa-brands fa-bilibili"></i></a>
   </div>
   <div class="hero-stats">
-    <div><div class="num">23</div><div class="lbl">曲目</div></div>
-    <div><div class="num">12</div><div class="lbl">动态</div></div>
-    <div><div class="num">20</div><div class="lbl">标签</div></div>
+    <div><div class="num" id="stat-tracks">--</div><div class="lbl">曲目</div></div>
+    <div><div class="num" id="stat-posts">--</div><div class="lbl">动态</div></div>
+    <div><div class="num" id="stat-tags">--</div><div class="lbl">标签</div></div>
   </div>
 </header>
 
@@ -780,7 +799,7 @@
           <h2><i class="fa-solid fa-images"></i>生命的年轮</h2>
           <p class="mem-sub">把平常的天空、猫、路边的风和镜头里的自己收进同一片年轮。可以按年份寻找，也可以换一种排列慢慢看。</p>
         </div>
-        <div class="mem-head-actions">
+        <div class="mem-head-actions admin-only">
           <button class="mem-upload is-ghost" id="memGhSettings" type="button"><i class="fa-brands fa-github"></i><span>相册连接</span></button>
           <label class="mem-upload" id="memPickLabel" for="memFile"><i class="fa-solid fa-plus"></i><span>上传照片</span></label>
           <input id="memFile" type="file" accept="image/*" multiple hidden>
@@ -827,7 +846,7 @@
           <button id="memNext" type="button" aria-label="下一张"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
-      <p class="mem-note">点「上传照片」可从手机相册或电脑文件夹逐张加入；首次使用需要连接一次有仓库写入权限的 GitHub Token。照片会压缩后提交到仓库，GitHub Pages 通常在 1 分钟左右更新。</p>
+      <p class="mem-note admin-only">管理员入口：点「上传照片」可从手机相册或电脑文件夹逐张加入；首次使用需要连接一次有仓库写入权限的 GitHub Token（仅当前标签页有效）。照片会压缩后提交到仓库，GitHub Pages 通常在 1 分钟左右更新。</p>
 
       <div class="mem-lightbox" id="memLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="照片大图查看">
         <button class="mem-lb-close" id="memLbClose" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
@@ -842,12 +861,12 @@
         <button class="mem-lb-nav next" id="memLbNext" type="button" aria-label="下一张"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
 
-      <div class="mem-modal" id="memGhModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="连接 GitHub 相册仓库">
+      <div class="mem-modal admin-only" id="memGhModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="连接 GitHub 相册仓库">
         <form class="mem-modal-card" id="memGhForm">
           <button class="mem-modal-x" id="memGhClose" type="button" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button>
           <div class="mem-modal-kicker">GITHUB ALBUM STORAGE</div>
           <h3>连接相册仓库</h3>
-          <p>Token 只在当前浏览器里用于调用 GitHub 接口，不会写进网页源码。建议使用只授权这一个仓库、权限为 Contents 读写的短期 Fine-grained Token。</p>
+          <p>Token 只在当前标签页里用于调用 GitHub 接口，不会写进网页源码。请使用只授权这一个仓库、权限为 Contents 读写、带过期时间的 Fine-grained Token。</p>
 
           <label class="mem-field">
             <span>仓库 owner</span>
@@ -867,10 +886,7 @@
             <span>GitHub Token</span>
             <input id="memGhToken" type="password" placeholder="github_pat_..." autocomplete="off" required>
           </label>
-          <label class="mem-check">
-            <input id="memGhRemember" type="checkbox">
-            <span>在这个浏览器记住连接（公共电脑不要勾选）</span>
-          </label>
+          <p class="mem-token-hint">为了安全，Token 只保存在当前标签页的会话里，关闭标签页就清除，不写入本地存储。</p>
           <div class="mem-modal-msg" id="memGhMsg"></div>
           <div class="mem-modal-actions">
             <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">如何创建 Token？</a>
@@ -910,9 +926,9 @@
       <span class="lens"></span><span class="sheen"></span>
       <h2><i class="fa-solid fa-paper-plane"></i>找到我</h2>
       <div class="link-grid">
-        <a class="link-card" href="https://summer-dc.github.io/dongzhi-jiujiu-jiang/" target="_blank" rel="noopener">
+        <a class="link-card" href="https://github.com/Summer-dc" target="_blank" rel="noopener">
           <div class="ico"><i class="fa-brands fa-github"></i></div>
-          <div class="link-text"><div class="name">网站主页</div><div class="desc">打开这里的最新版本</div></div>
+          <div class="link-text"><div class="name">GitHub</div><div class="desc">源代码和这个小站都放在这里</div></div>
           <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
         </a>
         <a class="link-card" href="mailto:tianfeiggy@gmail.com">
@@ -920,16 +936,15 @@
           <div class="link-text"><div class="name">邮箱</div><div class="desc">合作、来信和日常碎碎念</div></div>
           <i class="fa-solid fa-arrow-right link-arrow" aria-hidden="true"></i>
         </a>
-        <a class="link-card" href="https://www.douyin.com/jingxuan" target="_blank" rel="noopener">
-          <div class="ico"><svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></div>
-          <div class="link-text"><div class="name">抖音精选</div><div class="desc">刷点热门片段和剪辑灵感</div></div>
-          <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
-        </a>
-        <a class="link-card" href="https://space.bilibili.com/1032999456?spm_id_from=333.1007.0.0" target="_blank" rel="noopener">
+        <a class="link-card" href="https://space.bilibili.com/1032999456" target="_blank" rel="noopener">
           <div class="ico"><i class="fa-brands fa-bilibili"></i></div>
           <div class="link-text"><div class="name">B站空间</div><div class="desc">剪辑、舞台片段和视频更新</div></div>
           <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
         </a>
+      </div>
+      <div class="mail-row">
+        <span class="mail-addr"><i class="fa-solid fa-envelope"></i>tianfeiggy@gmail.com</span>
+        <button class="mail-copy" id="copyMail" type="button"><i class="fa-regular fa-copy"></i><span>复制邮箱</span></button>
       </div>
     </section>
   </div>
@@ -942,10 +957,9 @@
       <div class="p-name">冬枝啾啾姜</div>
       <div class="p-bio">新晋未开始的小作家，慢慢攒故事，等雪落满枝。</div>
       <div class="p-social">
-        <a href="https://summer-dc.github.io/dongzhi-jiujiu-jiang/" target="_blank" rel="noopener" aria-label="我的网站"><i class="fa-brands fa-github"></i></a>
+        <a href="https://github.com/Summer-dc" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="mailto:tianfeiggy@gmail.com" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
-        <a href="https://www.douyin.com/jingxuan" target="_blank" rel="noopener" aria-label="抖音"><svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></a>
-        <a href="https://space.bilibili.com/1032999456?spm_id_from=333.1007.0.0" target="_blank" rel="noopener" aria-label="B站"><i class="fa-brands fa-bilibili"></i></a>
+        <a href="https://space.bilibili.com/1032999456" target="_blank" rel="noopener" aria-label="B站"><i class="fa-brands fa-bilibili"></i></a>
       </div>
       <nav>
         <a href="#top"><i class="fa-solid fa-house"></i>首页</a>
@@ -961,8 +975,13 @@
 </main>
 
 <footer>
-  <div class="links"><a href="#">冬枝啾啾姜的主页</a><span>·</span><a href="#">Theme Demo</a></div>
+  <div class="links">
+    <a href="https://github.com/Summer-dc" target="_blank" rel="noopener">GitHub</a><span>·</span>
+    <a href="mailto:tianfeiggy@gmail.com">邮箱</a><span>·</span>
+    <a href="#top">回到顶部</a>
+  </div>
   <div>© 2026 冬枝啾啾姜 · 保留所有权利</div>
+  <div class="site-disclaimer">本站为非官方个人粉丝向站点，与相关艺人及其团队无关；音乐、封面与歌词版权归原权利方所有，仅供个人学习与欣赏。</div>
 </footer>
 
 <!-- 灵动岛 -->
@@ -1020,9 +1039,10 @@
 </div>
 
 <div class="modal-mask" id="search-modal">
-  <div class="modal">
-    <input type="text" placeholder="搜索文章…" aria-label="搜索">
-    <div class="modal-tip">输入关键词后回车（演示页面，未接入真实搜索）。</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <input id="search-input" type="search" placeholder="搜歌名、歌手、板块或动态…" aria-label="站内搜索" autocomplete="off">
+    <div class="modal-results" id="search-results" role="listbox"></div>
+    <div class="modal-tip" id="search-tip">输入关键词实时筛选，回车打开第一条结果，Esc 关闭。</div>
   </div>
 </div>
 
@@ -1046,27 +1066,189 @@ document.querySelectorAll('.glass').forEach(el => {
   });
 });
 
-const modal = document.getElementById('search-modal');
-document.getElementById('search-btn').addEventListener('click', () => modal.classList.add('open'));
-modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+/* ================= 管理员模式：仅 ?admin=1 显示相册上传 ================= */
+const IS_ADMIN = new URLSearchParams(location.search).get('admin') === '1';
+if (IS_ADMIN) document.body.classList.add('is-admin');
 
-const phrases = ['新晋未开始的小作家', '攒故事、写字、等雪落', '还没开始动笔的那个人'];
+/* ================= 站内搜索 ================= */
+const modal = document.getElementById('search-modal');
+const searchBtn = document.getElementById('search-btn');
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+const searchTip = document.getElementById('search-tip');
+const SEARCH_DEFAULT_TIP = searchTip.textContent;
+let searchIndex = null;
+let searchActive = -1;
+
+function buildSearchIndex() {
+  if (searchIndex) return searchIndex;
+  const items = [];
+  [
+    ['about', '关于我', '冬枝啾啾姜：INFP，写故事、剪视频、听歌。'],
+    ['music', '音乐角落', '专辑墙、歌词和播放器。'],
+    ['tv', '电视剧', '片单和常看的播放平台。'],
+    ['album', '年轮相册', '按年份整理的相册和封面收藏。'],
+    ['posts', '最近在做', '剪辑、写故事和最近的 BGM。'],
+    ['links', '找到我', 'GitHub、邮箱和 B 站。']
+  ].forEach(([key, title, desc]) => items.push({
+    kind: '板块', title, desc,
+    run() { const el = document.getElementById(key); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+  }));
+  if (typeof TRACKS !== 'undefined' && Array.isArray(TRACKS)) {
+    TRACKS.forEach((tr, i) => items.push({
+      kind: '歌曲', title: tr.t, desc: tr.a,
+      run() {
+        const el = document.getElementById('music');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (typeof loadTrack === 'function') loadTrack(i, true);
+      }
+    }));
+  }
+  document.querySelectorAll('#posts .post-card').forEach(card => {
+    const h = card.querySelector('h3');
+    if (!h) return;
+    const p = card.querySelector('p');
+    const href = card.getAttribute('href');
+    items.push({
+      kind: '动态', title: h.textContent.trim(), desc: p ? p.textContent.trim() : '',
+      run() {
+        const el = href ? document.querySelector(href) : document.getElementById('posts');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+  searchIndex = items;
+  return items;
+}
+
+function renderSearch(query) {
+  const q = query.trim().toLowerCase();
+  const all = buildSearchIndex();
+  const hits = !q ? all.slice(0, 6) : all.filter(it =>
+    (it.title + ' ' + it.desc + ' ' + it.kind).toLowerCase().includes(q)
+  ).slice(0, 8);
+  searchResults.innerHTML = '';
+  searchActive = -1;
+  if (!hits.length) {
+    searchTip.textContent = '没有找到和「' + query.trim() + '」相关的内容。';
+    return;
+  }
+  searchTip.textContent = q ? '找到 ' + hits.length + ' 条结果，回车打开第一条。' : SEARCH_DEFAULT_TIP;
+  hits.forEach((it, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'modal-result';
+    btn.setAttribute('role', 'option');
+    const kind = document.createElement('span'); kind.className = 'r-kind'; kind.textContent = it.kind;
+    const main = document.createElement('span'); main.className = 'r-main';
+    const t = document.createElement('div'); t.className = 'r-title'; t.textContent = it.title;
+    const d = document.createElement('div'); d.className = 'r-desc'; d.textContent = it.desc;
+    main.appendChild(t); main.appendChild(d);
+    btn.appendChild(kind); btn.appendChild(main);
+    btn.addEventListener('click', () => { closeSearch(); it.run(); });
+    searchResults.appendChild(btn);
+  });
+}
+
+function openSearch() {
+  modal.classList.add('open');
+  renderSearch(searchInput.value || '');
+  setTimeout(() => searchInput.focus(), 60);
+}
+function closeSearch() {
+  modal.classList.remove('open');
+  searchInput.value = '';
+}
+searchBtn.addEventListener('click', openSearch);
+searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+searchInput.addEventListener('keydown', e => {
+  const opts = Array.from(searchResults.querySelectorAll('.modal-result'));
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const pick = opts[searchActive >= 0 ? searchActive : 0];
+    if (pick) pick.click();
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!opts.length) return;
+    e.preventDefault();
+    searchActive = e.key === 'ArrowDown'
+      ? (searchActive + 1) % opts.length
+      : (searchActive - 1 + opts.length) % opts.length;
+    opts.forEach((o, i) => o.classList.toggle('active', i === searchActive));
+    opts[searchActive].scrollIntoView({ block: 'nearest' });
+  }
+});
+modal.addEventListener('click', e => { if (e.target === modal) closeSearch(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSearch();
+  if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) &&
+      !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+    e.preventDefault(); openSearch();
+  }
+});
+
+/* ================= 首屏打字机 ================= */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const phrases = ['写故事、剪视频、等雪落', '攒故事、写字、等雪落', '慢慢打磨笔下的世界'];
 const typedEl = document.getElementById('typed');
-let pi = 0, ci = 0, deleting = false;
-(function loop() {
-  const cur = phrases[pi];
-  typedEl.textContent = cur.slice(0, ci);
-  let delay = deleting ? 45 : 95;
-  if (!deleting && ci === cur.length) { delay = 2000; deleting = true; }
-  else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 320; }
-  else { ci += deleting ? -1 : 1; }
-  setTimeout(loop, delay);
-})();
+if (reduceMotion.matches) {
+  typedEl.textContent = phrases[1];
+} else {
+  let pi = 0, ci = 0, deleting = false;
+  (function loop() {
+    if (reduceMotion.matches) { typedEl.textContent = phrases[1]; return; }
+    const cur = phrases[pi];
+    typedEl.textContent = cur.slice(0, ci);
+    let delay = deleting ? 45 : 95;
+    if (!deleting && ci === cur.length) { delay = 2000; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 320; }
+    else { ci += deleting ? -1 : 1; }
+    setTimeout(loop, delay);
+  })();
+}
+
+/* ================= 首屏统计按真实数据计算 ================= */
+function updateHeroStats() {
+  const posts = document.querySelectorAll('#posts .post-card');
+  const tags = new Set();
+  document.querySelectorAll('#posts .tag').forEach(t => tags.add(t.textContent.trim()));
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  if (typeof TRACKS !== 'undefined' && Array.isArray(TRACKS)) set('stat-tracks', TRACKS.length);
+  set('stat-posts', posts.length);
+  set('stat-tags', tags.size);
+}
+/* 曲库与动态卡片在后面的脚本/标签里，延后到本轮同步脚本执行完再统计 */
+setTimeout(updateHeroStats, 0);
+window.addEventListener('load', updateHeroStats);
+/*
+  注：站内搜索索引在首次打开时构建（此时曲库与动态卡片都已就绪）。
+*/
+
+/* ================= 复制邮箱 ================= */
+const copyMailBtn = document.getElementById('copyMail');
+if (copyMailBtn) {
+  copyMailBtn.addEventListener('click', async () => {
+    const mail = 'tianfeiggy@gmail.com';
+    const label = copyMailBtn.querySelector('span');
+    const done = (ok) => {
+      label.textContent = ok ? '已复制' : '复制失败';
+      copyMailBtn.classList.toggle('done', ok);
+      setTimeout(() => { label.textContent = '复制邮箱'; copyMailBtn.classList.remove('done'); }, 1800);
+    };
+    try {
+      await navigator.clipboard.writeText(mail); done(true);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove(); done(ok);
+    }
+  });
+}
 
 /* ================= 曲库 ================= */
 const COVERS = Array.from({ length: 23 }, (_, i) => 'assets/covers/c' + String(i + 1).padStart(2, '0') + '.jpg');
-COVERS[22] = 'https://aka.doubaocdn.com/s/zO2TDSjGO4';
 const TRACKS = [
   {t:'叹云兮', a:'鞠婧祎'},
   {t:'千年等一回', a:'鞠婧祎'},
@@ -1239,8 +1421,8 @@ let actx = null, analyser = null, dataArr = null, graphReady = false;
    完全不动超过 6 秒或直接报错才切下一条；成功开播的节点记到 localStorage，
    下次打开直接优先走它。 */
 const AUDIO_HOSTS = [
-  { id: 'jsd',    base: 'https://cdn.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
   { id: 'gh',     base: 'assets/audio/' },
+  { id: 'jsd',    base: 'https://cdn.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
   { id: 'cf',     base: 'https://testingcf.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
   { id: 'gcore',  base: 'https://gcore.jsdelivr.net/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' },
   { id: 'mirror', base: 'https://cdn.jsdmirror.com/gh/Summer-dc/dongzhi-jiujiu-jiang@main/assets/audio/' }
@@ -1248,9 +1430,7 @@ const AUDIO_HOSTS = [
 function audioName(i) { return 'a' + String(i + 1).padStart(2, '0') + '.m4a'; }
 let goodHost = null;
 try { goodHost = localStorage.getItem('audioHost'); } catch (e) {}
-const EXTRA_AUDIO = {
-  22: [{ id: 'doubao-cdn', url: 'https://aka.doubaocdn.com/s/dNtZ2saQsq' }]
-};
+const EXTRA_AUDIO = {};
 function sourcesFor(i) {
   const name = audioName(i);
   const githubSources = AUDIO_HOSTS.slice()
@@ -1776,6 +1956,7 @@ function init() {
 }
 let snowLast = 0;
 function draw(now) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
   requestAnimationFrame(draw);
   if (now - snowLast < (IS_MOBILE ? 33 : 15)) return;
   snowLast = now;
@@ -1792,7 +1973,8 @@ function draw(now) {
   }
   ctx.globalAlpha = 1;
 }
-resize(); init(); requestAnimationFrame(draw);
+resize(); init();
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
 addEventListener('resize', () => { resize(); init(); });
 </script>
 
@@ -1831,7 +2013,6 @@ addEventListener('resize', () => { resize(); init(); });
   const ghRepo = document.getElementById('memGhRepo');
   const ghBranch = document.getElementById('memGhBranch');
   const ghTokenInput = document.getElementById('memGhToken');
-  const ghRemember = document.getElementById('memGhRemember');
   const ghMsg = document.getElementById('memGhMsg');
   const ghSave = document.getElementById('memGhSave');
 
@@ -2140,7 +2321,8 @@ addEventListener('resize', () => { resize(); init(); });
     repo: storedConfig.repo || 'dongzhi-jiujiu-jiang',
     branch: storedConfig.branch || 'main'
   };
-  let ghToken = sessionStorage.getItem(GH_TOKEN_KEY) || localStorage.getItem(GH_TOKEN_KEY) || '';
+  try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
+  let ghToken = sessionStorage.getItem(GH_TOKEN_KEY) || '';
   let uploadStats = { done: 0, total: 0, failed: 0 };
   let hidePanelTimer = null;
 
@@ -2148,7 +2330,6 @@ addEventListener('resize', () => { resize(); init(); });
   ghRepo.value = ghConfig.repo;
   ghBranch.value = ghConfig.branch;
   ghTokenInput.value = ghToken;
-  ghRemember.checked = Boolean(localStorage.getItem(GH_TOKEN_KEY));
 
   function openGhModal(message = '', ok = false) {
     ghMsg.textContent = message;
@@ -2600,14 +2781,8 @@ addEventListener('resize', () => { resize(); init(); });
         throw new Error('这个 Token 对当前仓库没有写入权限，请把 Contents 权限设置为 Read and write。');
       }
 
-      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
-      if (ghRemember.checked) {
-        localStorage.setItem(GH_TOKEN_KEY, ghToken);
-        sessionStorage.removeItem(GH_TOKEN_KEY);
-      } else {
-        sessionStorage.setItem(GH_TOKEN_KEY, ghToken);
-        localStorage.removeItem(GH_TOKEN_KEY);
-      }
+      sessionStorage.setItem(GH_TOKEN_KEY, ghToken);
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch {}
 
       ghMsg.classList.add('ok');
       ghMsg.textContent = '连接成功。';

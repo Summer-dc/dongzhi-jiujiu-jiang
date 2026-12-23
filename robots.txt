@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://summer-dc.github.io/dongzhi-jiujiu-jiang/sitemap.xml
