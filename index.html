@@ -15,10 +15,17 @@
 <meta property="og:site_name" content="冬枝啾啾姜">
 <meta property="og:title" content="冬枝啾啾姜 · 个人主页">
 <meta property="og:description" content="写故事、剪视频、听歌，收藏喜欢的瞬间。这里是一小块只属于我的自留地。">
-<meta property="og:image" content="https://summer-dc.github.io/dongzhi-jiujiu-jiang/assets/bg-girl.webp">
+<meta property="og:image" content="https://summer-dc.github.io/dongzhi-jiujiu-jiang/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="冬枝啾啾姜的个人主页分享图">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+<meta name="twitter:title" content="冬枝啾啾姜 · 个人主页">
+<meta name="twitter:description" content="写故事、剪视频、听歌，收藏喜欢的瞬间。">
+<meta name="twitter:image" content="https://summer-dc.github.io/dongzhi-jiujiu-jiang/assets/og-cover.jpg">
+<link rel="preload" as="image" href="assets/bg-girl.webp" media="(min-width:769px)">
+<link rel="preload" as="image" href="assets/bg-girl-mobile.webp" media="(max-width:768px)">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" onerror="this.onerror=null;this.href='https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css'">
 <style>
   :root{
     --blue:#0a84ff;
@@ -666,6 +673,9 @@
     .music-tools{gap:5px}.tool-btn{font-size:10px;gap:4px;border-radius:12px}
     .tool-btn i{font-size:11px}
   }
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid #8fd0ff;outline-offset:3px}
+  .cover:focus-visible{outline-offset:8px}
 </style>
 </head>
 <body>
@@ -737,17 +747,17 @@
       <span class="lens"></span><span class="sheen"></span>
       <div class="music-head">
         <h2><i class="fa-solid fa-compact-disc"></i>音乐角落</h2>
-        <div class="music-hint"><i class="fa-solid fa-hand-pointer"></i>拖动专辑墙 · 点一下封面就开始唱</div>
+        <div class="music-hint"><i class="fa-solid fa-hand-pointer"></i>拖动专辑墙 · 点封面播放 · 键盘 Tab / ← → / Enter</div>
       </div>
 
       <div class="wall-stage" id="wall-stage"><div id="wall"></div></div>
 
       <div class="now-playing">
         <div class="water"></div>
-        <div class="np-art"><img id="np-img" src="assets/c2.jpg" alt=""></div>
+        <div class="np-art"><img id="np-img" src="assets/covers/c01.jpg" alt=""></div>
         <div class="np-text">
-          <div class="np-title" id="np-title" data-text="深蓝">深蓝</div>
-          <div class="np-sub" id="np-sub">Hanakos Music · 液态玻璃</div>
+          <div class="np-title" id="np-title" data-text="叹云兮">叹云兮</div>
+          <div class="np-sub" id="np-sub">鞠婧祎</div>
         </div>
         <div class="np-wave eq" id="eq2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
@@ -797,7 +807,7 @@
         <div>
           <div class="mem-kicker">LIFE IN RINGS</div>
           <h2><i class="fa-solid fa-images"></i>生命的年轮</h2>
-          <p class="mem-sub">把平常的天空、猫、路边的风和镜头里的自己收进同一片年轮。可以按年份寻找，也可以换一种排列慢慢看。</p>
+          <p class="mem-sub">这里先收藏音乐角落的专辑封面，真实的照片会慢慢补进来。可以按年份寻找，也可以换一种排列慢慢看。</p>
         </div>
         <div class="mem-head-actions admin-only">
           <button class="mem-upload is-ghost" id="memGhSettings" type="button"><i class="fa-brands fa-github"></i><span>相册连接</span></button>
@@ -808,14 +818,14 @@
 
       <div class="mem-toolbar">
         <div class="mem-modes" role="tablist" aria-label="相册排列方式">
-          <button class="mem-mode active" type="button" data-mode="scatter"><i class="fa-solid fa-shapes"></i>散落</button>
-          <button class="mem-mode" type="button" data-mode="ring"><i class="fa-solid fa-circle-notch"></i>环形</button>
-          <button class="mem-mode" type="button" data-mode="stack"><i class="fa-solid fa-layer-group"></i>堆叠</button>
-          <button class="mem-mode" type="button" data-mode="gallery"><i class="fa-solid fa-film"></i>展廊</button>
+          <button class="mem-mode active" type="button" role="tab" aria-selected="true" data-mode="scatter"><i class="fa-solid fa-shapes"></i>散落</button>
+          <button class="mem-mode" type="button" role="tab" aria-selected="false" data-mode="ring"><i class="fa-solid fa-circle-notch"></i>环形</button>
+          <button class="mem-mode" type="button" role="tab" aria-selected="false" data-mode="stack"><i class="fa-solid fa-layer-group"></i>堆叠</button>
+          <button class="mem-mode" type="button" role="tab" aria-selected="false" data-mode="gallery"><i class="fa-solid fa-film"></i>展廊</button>
         </div>
         <label class="mem-search">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="memSearch" type="search" placeholder="搜索天空、猫、日常或年份" autocomplete="off">
+          <input id="memSearch" type="search" placeholder="搜索封面、歌名或年份" autocomplete="off">
         </label>
       </div>
 
@@ -824,7 +834,7 @@
         <button class="mem-play" id="memPlay" type="button"><i class="fa-solid fa-play"></i><span>自动演示</span></button>
       </div>
 
-      <div class="mem-upload-panel" id="memUploadPanel" hidden>
+      <div class="mem-upload-panel admin-only" id="memUploadPanel" hidden>
         <div class="mem-up-top">
           <b id="memUpTitle">正在准备照片</b>
           <span id="memUpCount">0 / 0</span>
@@ -996,7 +1006,7 @@
   </div>
 
   <div class="island-main">
-    <div class="island-art" id="island-art"><img id="island-img" src="assets/c2.jpg" alt=""></div>
+    <div class="island-art" id="island-art"><img id="island-img" src="assets/covers/c01.jpg" alt=""></div>
     <div class="island-info">
       <div class="island-title" id="island-title">叹云兮</div>
       <div class="island-sub" id="island-sub">鞠婧祎</div>
@@ -1027,18 +1037,12 @@
   </div>
 </div>
 
-<!-- 封面素材引用（供打包与预加载） -->
-<div style="display:none" aria-hidden="true">
-  <img src="assets/c1.jpg" alt=""><img src="assets/c2.jpg" alt=""><img src="assets/c3.jpg" alt="">
-  <img src="assets/c4.jpg" alt=""><img src="assets/c5.jpg" alt=""><img src="assets/c6.jpg" alt="">
-</div>
-
 <!-- 音源清单（23 首，供打包与按需抓取） -->
 <audio id="player" preload="metadata" playsinline webkit-playsinline></audio>
 <div style="display:none" aria-hidden="true">
 </div>
 
-<div class="modal-mask" id="search-modal">
+<div class="modal-mask" id="search-modal" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
     <input id="search-input" type="search" placeholder="搜歌名、歌手、板块或动态…" aria-label="站内搜索" autocomplete="off">
     <div class="modal-results" id="search-results" role="listbox"></div>
@@ -1068,7 +1072,13 @@ document.querySelectorAll('.glass').forEach(el => {
 
 /* ================= 管理员模式：仅 ?admin=1 显示相册上传 ================= */
 const IS_ADMIN = new URLSearchParams(location.search).get('admin') === '1';
-if (IS_ADMIN) document.body.classList.add('is-admin');
+if (IS_ADMIN) {
+  document.body.classList.add('is-admin');
+  const adminRobots = document.createElement('meta');
+  adminRobots.name = 'robots';
+  adminRobots.content = 'noindex,nofollow';
+  document.head.appendChild(adminRobots);
+}
 
 /* ================= 站内搜索 ================= */
 const modal = document.getElementById('search-modal');
@@ -1077,23 +1087,32 @@ const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 const searchTip = document.getElementById('search-tip');
 const SEARCH_DEFAULT_TIP = searchTip.textContent;
+const SEARCH_SECTIONS = { about: '关于我', music: '音乐角落', tv: '电视剧', album: '年轮相册', posts: '最近在做', links: '找到我' };
 let searchIndex = null;
 let searchActive = -1;
 
+function makeSnippet(text, q) {
+  const t = String(text || '');
+  if (!q) return t.slice(0, 86);
+  const i = t.toLowerCase().indexOf(q);
+  if (i < 0) return t.slice(0, 86);
+  const start = Math.max(0, i - 28);
+  return (start > 0 ? '…' : '') + t.slice(start, start + 104) + (start + 104 < t.length ? '…' : '');
+}
+
 function buildSearchIndex() {
-  if (searchIndex) return searchIndex;
   const items = [];
-  [
-    ['about', '关于我', '冬枝啾啾姜：INFP，写故事、剪视频、听歌。'],
-    ['music', '音乐角落', '专辑墙、歌词和播放器。'],
-    ['tv', '电视剧', '片单和常看的播放平台。'],
-    ['album', '年轮相册', '按年份整理的相册和封面收藏。'],
-    ['posts', '最近在做', '剪辑、写故事和最近的 BGM。'],
-    ['links', '找到我', 'GitHub、邮箱和 B 站。']
-  ].forEach(([key, title, desc]) => items.push({
-    kind: '板块', title, desc,
-    run() { const el = document.getElementById(key); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
-  }));
+  Object.entries(SEARCH_SECTIONS).forEach(([key, title]) => {
+    const el = document.getElementById(key);
+    if (!el) return;
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.admin-only, .cover').forEach(node => node.remove());
+    const text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    items.push({
+      kind: '板块', title, desc: text,
+      run() { el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
   if (typeof TRACKS !== 'undefined' && Array.isArray(TRACKS)) {
     TRACKS.forEach((tr, i) => items.push({
       kind: '歌曲', title: tr.t, desc: tr.a,
@@ -1117,24 +1136,35 @@ function buildSearchIndex() {
       }
     });
   });
-  searchIndex = items;
   return items;
 }
 
 function renderSearch(query) {
-  const q = query.trim().toLowerCase();
-  const all = buildSearchIndex();
-  const hits = !q ? all.slice(0, 6) : all.filter(it =>
-    (it.title + ' ' + it.desc + ' ' + it.kind).toLowerCase().includes(q)
-  ).slice(0, 8);
+  const raw = query.trim();
+  const q = raw.toLowerCase();
+  if (!searchIndex) searchIndex = buildSearchIndex();
+  const hits = !q ? searchIndex.slice(0, 6) : searchIndex
+    .map(it => {
+      const hay = (it.title + ' ' + it.desc + ' ' + it.kind).toLowerCase();
+      if (!hay.includes(q)) return null;
+      const title = it.title.toLowerCase();
+      let score = title === q ? 100 : title.includes(q) ? 50 : 0;
+      if (it.kind === '歌曲') score += 3;
+      else if (it.kind === '动态') score += 1;
+      return { it, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+    .map(x => x.it);
   searchResults.innerHTML = '';
   searchActive = -1;
   if (!hits.length) {
-    searchTip.textContent = '没有找到和「' + query.trim() + '」相关的内容。';
+    searchTip.textContent = '没有找到和「' + raw + '」相关的内容。';
     return;
   }
   searchTip.textContent = q ? '找到 ' + hits.length + ' 条结果，回车打开第一条。' : SEARCH_DEFAULT_TIP;
-  hits.forEach((it, idx) => {
+  hits.forEach((it) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'modal-result';
@@ -1142,7 +1172,7 @@ function renderSearch(query) {
     const kind = document.createElement('span'); kind.className = 'r-kind'; kind.textContent = it.kind;
     const main = document.createElement('span'); main.className = 'r-main';
     const t = document.createElement('div'); t.className = 'r-title'; t.textContent = it.title;
-    const d = document.createElement('div'); d.className = 'r-desc'; d.textContent = it.desc;
+    const d = document.createElement('div'); d.className = 'r-desc'; d.textContent = makeSnippet(it.desc, q);
     main.appendChild(t); main.appendChild(d);
     btn.appendChild(kind); btn.appendChild(main);
     btn.addEventListener('click', () => { closeSearch(); it.run(); });
@@ -1151,13 +1181,20 @@ function renderSearch(query) {
 }
 
 function openSearch() {
+  searchIndex = null;
   modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
   renderSearch(searchInput.value || '');
-  setTimeout(() => searchInput.focus(), 60);
+  setTimeout(() => { if (modal.classList.contains('open')) searchInput.focus(); }, 60);
 }
-function closeSearch() {
+function closeSearch(restoreFocus = true) {
   modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
   searchInput.value = '';
+  searchActive = -1;
+  searchResults.innerHTML = '';
+  searchTip.textContent = SEARCH_DEFAULT_TIP;
+  if (restoreFocus) searchBtn.focus();
 }
 searchBtn.addEventListener('click', openSearch);
 searchInput.addEventListener('input', () => renderSearch(searchInput.value));
@@ -1178,8 +1215,17 @@ searchInput.addEventListener('keydown', e => {
   }
 });
 modal.addEventListener('click', e => { if (e.target === modal) closeSearch(); });
+modal.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const focusables = Array.from(modal.querySelectorAll('input, button, a[href]'))
+    .filter(el => !el.disabled && el.getClientRects().length);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeSearch();
+  if (e.key === 'Escape' && modal.classList.contains('open')) { e.preventDefault(); closeSearch(); return; }
   if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) &&
       !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
     e.preventDefault(); openSearch();
@@ -1188,14 +1234,14 @@ document.addEventListener('keydown', e => {
 
 /* ================= 首屏打字机 ================= */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const phrases = ['写故事、剪视频、等雪落', '攒故事、写字、等雪落', '慢慢打磨笔下的世界'];
+const phrases = ['慢慢攒故事，等雪落满枝', '写故事、剪视频、等雪落', '慢慢打磨笔下的世界'];
 const typedEl = document.getElementById('typed');
 if (reduceMotion.matches) {
-  typedEl.textContent = phrases[1];
+  typedEl.textContent = phrases[0];
 } else {
-  let pi = 0, ci = 0, deleting = false;
+  let pi = 0, ci = phrases[0].length, deleting = false;
   (function loop() {
-    if (reduceMotion.matches) { typedEl.textContent = phrases[1]; return; }
+    if (reduceMotion.matches) { typedEl.textContent = phrases[0]; return; }
     const cur = phrases[pi];
     typedEl.textContent = cur.slice(0, ci);
     let delay = deleting ? 45 : 95;
@@ -1289,6 +1335,18 @@ const coverEls = TRACKS.map((tr, i) => {
     <span class="mini-eq"><i></i><i></i><i></i><i></i></span>
     <span class="ring"></span>`;
   d.dataset.i = i;
+  d.tabIndex = 0;
+  d.setAttribute('role', 'button');
+  d.setAttribute('aria-label', `播放 ${tr.t} · ${tr.a}`);
+  d.addEventListener('focus', () => { targetFocus = i; kickWall(); });
+  d.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapCover(d); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next = Math.max(0, Math.min(TRACKS.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+      if (coverEls[next]) coverEls[next].focus();
+    }
+  });
   wall.appendChild(d);
   return d;
 });
@@ -2020,27 +2078,15 @@ addEventListener('resize', () => { resize(); init(); });
   document.body.appendChild(lightbox);
   document.body.appendChild(ghModal);
 
-  const LINES = [
-    { title: '抬头可见的天空', desc: '云经过的时候，也值得停下来看一眼。', tags: ['天空', '日常'] },
-    { title: '平常的一帧', desc: '普通的日子里，也藏着值得留下的细节。', tags: ['生活', '细节'] },
-    { title: '以风为背景', desc: '把镜头前的这一刻，慢慢收进年轮。', tags: ['风景', '风'] },
-    { title: '遇见一只猫', desc: '它路过的瞬间，也被一起收藏。', tags: ['动物', '日常'] },
-    { title: '一片绿意', desc: '安静的颜色，衬着此刻的呼吸。', tags: ['植物', '自然'] },
-    { title: '一层片刻，一层生活', desc: '有些画面不惊天动地，却会在以后突然想起。', tags: ['片刻', '生活'] },
-    { title: '让每个瞬间慢慢展开', desc: '散落的照片，最后会连成自己的时间。', tags: ['年轮', '纪念'] }
-  ];
-
-  const demoPhotos = Array.from({ length: 21 }, (_, i) => {
-    const line = LINES[i % LINES.length];
-    return {
-      src: `assets/covers/c${String(i + 1).padStart(2, '0')}.jpg`,
-      year: 2022 + (i % 5),
-      title: `${line.title} · ${String(i + 1).padStart(2, '0')}`,
-      desc: line.desc,
-      tags: line.tags,
-      demo: true
-    };
-  });
+  // 默认展示音乐角落的封面收藏；站长上传的真实照片会一起出现在这里。
+  const demoPhotos = TRACKS.map((tr, i) => ({
+    src: COVERS[i],
+    year: 2026,
+    title: `封面 · ${tr.t}`,
+    desc: `${tr.a} · 音乐角落的封面收藏`,
+    tags: ['封面', tr.a],
+    demo: true
+  }));
 
   let photos = demoPhotos;
   let remoteUserPhotos = [];
@@ -2227,7 +2273,7 @@ addEventListener('resize', () => { resize(); init(); });
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'mem-stage-hint';
-      empty.innerHTML = '<i class="fa-regular fa-images"></i><b>这里还没有对应的瞬间</b><span>换个年份或关键词，也可以临时选入本机照片。</span>';
+      empty.innerHTML = '<i class="fa-regular fa-images"></i><b>这里还没有对应的瞬间</b><span>换个年份或关键词再看看。</span>';
       stage.appendChild(empty);
       updateMeta(items);
       return;
@@ -2682,6 +2728,7 @@ addEventListener('resize', () => { resize(); init(); });
   }
 
   function enqueueFiles(fileList) {
+    if (!IS_ADMIN) return;
     const images = [...(fileList || [])].filter((file) => file.type.startsWith('image/'));
     if (!images.length) return;
     if (hidePanelTimer) clearTimeout(hidePanelTimer);
@@ -2721,7 +2768,11 @@ addEventListener('resize', () => { resize(); init(); });
     button.addEventListener('click', () => {
       state.mode = button.dataset.mode;
       state.cursor = 0;
-      root.querySelectorAll('.mem-mode').forEach((item) => item.classList.toggle('active', item === button));
+      root.querySelectorAll('.mem-mode').forEach((item) => {
+        const on = item === button;
+        item.classList.toggle('active', on);
+        item.setAttribute('aria-selected', String(on));
+      });
       render();
     });
   });
@@ -2749,7 +2800,7 @@ addEventListener('resize', () => { resize(); init(); });
   });
 
   ghSettingsBtn.addEventListener('click', () => {
-    openGhModal(ghToken ? 'Token 只保存在当前浏览器；重新填写可替换旧 Token。' : '');
+    openGhModal(ghToken ? 'Token 只保存在当前标签页；重新填写可替换旧 Token。' : '');
   });
   ghClose.addEventListener('click', closeGhModal);
   ghModal.addEventListener('click', (event) => {

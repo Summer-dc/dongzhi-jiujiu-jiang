@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /assets/audio/
+Disallow: /assets/covers/
+Disallow: /assets/album/
+Disallow: /*?admin=1
 
 Sitemap: https://summer-dc.github.io/dongzhi-jiujiu-jiang/sitemap.xml
