@@ -11,6 +11,8 @@
   assets/audio/a01–a23.m4a      23 首音频（约 42MB）
   assets/vendor/fontawesome/    本地 Font Awesome（图标不再依赖 CDN）
   assets/og-cover.jpg           1200×630 分享图（og:image / twitter:image）
+  assets/album/2026/moment-*.jpg  相册里的九张照片（2026）
+  assets/album/manifest.json    相册清单（真实照片；有上传照片时演示封面自动隐藏）
   robots.txt / sitemap.xml      搜索引擎配置
 
   页面主要资源都在本地：字体走系统字体，图标走本地 Font Awesome。
@@ -48,7 +50,9 @@
       点“相册连接”，填写一个只授权本仓库、Contents 读写、带过期时间的
       GitHub Fine-grained Token。Token 只保存在当前标签页的会话里，关闭即清除。
       照片会在本机压缩后逐张提交到 assets/album/，并写入 manifest.json。
-      GitHub Pages 通常 1 分钟左右更新。
+      manifest 里的 src 必须写成 assets/album/...（相对仓库根目录）才能显示。
+      现在相册已有九张真实照片（2026 年）；只要清单里有照片，页面里的
+      “演示封面”就不会再出现。GitHub Pages 通常 1 分钟左右更新。
   · 站内搜索覆盖六个板块的正文、23 首歌曲和 3 条动态。
     搜索索引在每次打开搜索框时重建；相册内部还有独立的照片搜索。
   · 标题、描述、canonical、og:image 等都在 index.html 的 <head> 里。

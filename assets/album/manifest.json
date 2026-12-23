@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T16:52:27Z",
+  "photos": [
+    {
+      "src": "assets/album/2026/moment-01.jpg",
+      "year": 2026,
+      "title": "白裙舞台",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "舞台",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-02.jpg",
+      "year": 2026,
+      "title": "红墙灯笼",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "红墙",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-03.jpg",
+      "year": 2026,
+      "title": "河畔秋叶",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "秋叶",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-04.jpg",
+      "year": 2026,
+      "title": "秋日水边",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "水边",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-05.jpg",
+      "year": 2026,
+      "title": "林间漫步",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "林间",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-06.jpg",
+      "year": 2026,
+      "title": "银杏半遮",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "银杏",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-07.jpg",
+      "year": 2026,
+      "title": "红梅烛台",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "烛台",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-08.jpg",
+      "year": 2026,
+      "title": "烛光侧影",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "烛光",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    },
+    {
+      "src": "assets/album/2026/moment-09.jpg",
+      "year": 2026,
+      "title": "后台一角",
+      "desc": "收进年轮里的一个瞬间。",
+      "tags": [
+        "后台",
+        "瞬间"
+      ],
+      "uploadedAt": "2026-12-23T16:52:27Z"
+    }
+  ]
+}

@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://summer-dc.github.io/dongzhi-jiujiu-jiang/assets/og-cover.jpg">
 <link rel="preload" as="image" href="assets/bg-girl.webp" media="(min-width:769px)">
 <link rel="preload" as="image" href="assets/bg-girl-mobile.webp" media="(max-width:768px)">
-<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" onerror="this.onerror=null;this.href='https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css'">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css?v=20261224" onerror="this.onerror=null;this.href='https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css'">
 <style>
   :root{
     --blue:#0a84ff;
@@ -807,7 +807,7 @@
         <div>
           <div class="mem-kicker">LIFE IN RINGS</div>
           <h2><i class="fa-solid fa-images"></i>生命的年轮</h2>
-          <p class="mem-sub">这里先收藏音乐角落的专辑封面，真实的照片会慢慢补进来。可以按年份寻找，也可以换一种排列慢慢看。</p>
+          <p class="mem-sub">把喜欢的舞台、角色和日常收进同一片年轮。可以按年份寻找，也可以换一种排列慢慢看。</p>
         </div>
         <div class="mem-head-actions admin-only">
           <button class="mem-upload is-ghost" id="memGhSettings" type="button"><i class="fa-brands fa-github"></i><span>相册连接</span></button>
@@ -825,7 +825,7 @@
         </div>
         <label class="mem-search">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="memSearch" type="search" placeholder="搜索封面、歌名或年份" autocomplete="off">
+          <input id="memSearch" type="search" placeholder="搜索标题、说明或年份" autocomplete="off">
         </label>
       </div>
 
@@ -2574,7 +2574,9 @@ addEventListener('resize', () => { resize(); init(); });
     const existing = Array.isArray(manifest.photos) ? manifest.photos : [];
     const bySrc = new Map();
     [...newItems, ...existing].forEach((item) => {
-      if (item && item.src) bySrc.set(item.src, item);
+      if (!item || !item.src) return;
+      const src = /^assets\//.test(item.src) ? item.src : `assets/${String(item.src).replace(/^\/+/, '')}`;
+      bySrc.set(src, { ...item, src });
     });
     const nextManifest = {
       version: 1,
@@ -2651,7 +2653,7 @@ addEventListener('resize', () => { resize(); init(); });
         uploadQueue.shift();
         uploadStats.done += 1;
         uploadedItems.push({
-          src: result.filePath.replace(/^assets\//, ''),
+          src: result.filePath,
           year: result.year,
           title: result.title,
           desc: '从本机相册上传的瞬间。',
@@ -2755,8 +2757,13 @@ addEventListener('resize', () => { resize(); init(); });
       if (!response.ok) return;
       const manifest = await response.json();
       if (!Array.isArray(manifest.photos) || !manifest.photos.length) return;
-      remoteUserPhotos = manifest.photos.filter((photo) => photo && photo.src);
-      photos = [...remoteUserPhotos, ...demoPhotos];
+      remoteUserPhotos = manifest.photos
+        .filter((photo) => photo && photo.src)
+        .map((photo) => ({
+          ...photo,
+          src: /^assets\//.test(photo.src) ? photo.src : `assets/${String(photo.src).replace(/^\/+/, '')}`
+        }));
+      photos = remoteUserPhotos.length ? remoteUserPhotos : demoPhotos;
       renderYears();
       render();
     } catch {
